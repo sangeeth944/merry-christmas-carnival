@@ -317,7 +317,7 @@ function AuthPage() {
             <form className="student-form" onSubmit={handleSubmit}>
               {mode === "signup" && (
                 <>
-                  <label className="field-label" htmlFor="student-name">Name</label>
+                  <label className="field-label" htmlFor="student-name">Full Name</label>
                   <input
                     autoComplete="name"
                     className="student-input"
