@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { KeyRound, ShieldCheck, Snowflake } from "lucide-react";
@@ -14,7 +14,7 @@ function AdminLogin() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
-  async function signIn(event: React.FormEvent<HTMLFormElement>) {
+  async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setMessage("");
     const { data, error } = await (supabase as any).rpc("admin_login", {
