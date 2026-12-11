@@ -1267,3 +1267,58 @@ input {
 @media(prefers-reduced-motion:reduce){.portal-dashboard-head,.portal-wallet-card,.portal-dashboard-board,.portal-games-section,.portal-game-card,.portal-profile-modal{animation:none!important}.portal-game-card:hover{transform:none}}
 
 .portal-leader-avatar{object-fit:cover}
+
+
+/* Separate Santa-workshop admin portal */
+.admin-workshop{position:relative;isolation:isolate;min-height:100vh;overflow:hidden;padding:34px 20px 48px;color:#fff5df;background:radial-gradient(ellipse at 12% 5%,#b84b3b 0,transparent 34%),radial-gradient(ellipse at 88% 10%,#9b6c2b 0,transparent 30%),linear-gradient(145deg,#240d17 0%,#4b1422 48%,#190e18 100%);font-family:Georgia,serif}
+.admin-workshop:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:radial-gradient(#f6d78a 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,34px 49px;animation:admin-snow-drift 22s linear infinite}
+.admin-workshop:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 0 48%,#fff3 49%,transparent 50%);opacity:.08}
+@keyframes admin-snow-drift{to{background-position:0 500px,34px 649px}}
+.admin-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;padding:12px 4%;border-top:2px solid #d5b46b;filter:drop-shadow(0 0 8px #e9c36b)}
+.admin-lights i{width:7px;height:12px;border-radius:50% 50% 45% 45%;background:#f8d77c;box-shadow:0 0 12px #f6d178;animation:admin-twinkle 1.8s ease-in-out infinite alternate}
+.admin-lights i:nth-child(2n){background:#f18d83;animation-delay:.6s}.admin-lights i:nth-child(3n){animation-delay:1.1s}
+@keyframes admin-twinkle{to{opacity:.45;filter:brightness(.7);transform:translateY(2px)}}
+.admin-snow{position:absolute;color:#f9e3aa88;letter-spacing:16px;pointer-events:none}.admin-snow-one{top:18%;left:5%;font-size:22px}.admin-snow-two{right:7%;bottom:15%;font-size:26px}
+.admin-login-card{position:relative;width:min(100%,440px);margin:7vh auto 0;padding:35px 34px 26px;border:1px solid #e7c77a9c;border-radius:20px;background:linear-gradient(155deg,#741f2dF2,#3a1725F5 65%,#241622F5);box-shadow:0 25px 90px #09050a99,inset 0 1px #fff5;animation:admin-enter .65s both}
+@keyframes admin-enter{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.admin-brand-mark{display:flex;align-items:center;justify-content:center;gap:22px;font-size:32px}.admin-brand-mark span:nth-child(2){color:#f2ce7a;font-size:22px}
+.admin-kicker{display:flex;align-items:center;gap:7px;color:#e7c77a;font:800 9px Arial,sans-serif;letter-spacing:.2em}
+.admin-login-card>.admin-kicker{justify-content:center;margin:20px 0 10px}
+.admin-login-card h1{text-align:center;margin:0;color:#fff2d8;font-size:clamp(31px,7vw,42px);font-weight:700;text-shadow:0 3px 20px #13060a}
+.admin-login-card h2{text-align:center;margin:5px 0 13px;color:#e9c879;font-size:20px;font-weight:500}
+.admin-login-copy{text-align:center;max-width:320px;margin:0 auto 25px;color:#e7cfc1;font:13px/1.6 Arial,sans-serif}
+.admin-login-form{display:grid;gap:9px}.admin-login-form label{margin-top:8px;color:#e9ca85;font:800 9px Arial,sans-serif;letter-spacing:.14em}
+.admin-login-form input,.admin-lookup-form input,.admin-points-input,.admin-inline-control input{width:100%;min-width:0;padding:13px 14px;border:1px solid #e6c77955;border-radius:9px;outline:none;background:#210f1b;color:#fff3de;font:13px Arial,sans-serif}
+.admin-login-form input:focus,.admin-lookup-form input:focus,.admin-points-input:focus{border-color:#e8c779;box-shadow:0 0 0 3px #e8c77922}
+.admin-password-wrap{display:flex;align-items:center;gap:8px;padding-left:12px;border:1px solid #e6c77955;border-radius:9px;color:#e8c779;background:#210f1b}.admin-password-wrap input{border:0;background:transparent;box-shadow:none}
+.admin-login-form>button,.admin-primary-button,.admin-save-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;margin-top:12px;padding:0 17px;border:1px solid #f5df9b;border-radius:9px;background:linear-gradient(135deg,#f3d58b,#c38b42);color:#341621;font:800 12px Arial,sans-serif;cursor:pointer;box-shadow:0 7px 20px #0003;transition:transform .2s,filter .2s}
+.admin-login-form>button:hover,.admin-primary-button:hover,.admin-save-button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.6;cursor:not-allowed}
+.admin-login-foot{text-align:center;margin:22px 0 0;color:#c8a99d;font:10px Arial,sans-serif}
+.admin-error{padding:10px 12px;border:1px solid #ff9d8b66;border-radius:8px;background:#7c252c55;color:#ffd1c5;font:12px/1.5 Arial,sans-serif}
+.admin-notice{padding:11px 14px;border:1px solid #b9d99a66;border-radius:9px;background:#234c3655;color:#e5f6d2;font:12px/1.5 Arial,sans-serif}
+.admin-dashboard{padding-top:64px}.admin-topbar,.admin-welcome,.admin-tools-grid,.admin-student-card{width:min(100%,1040px);margin-left:auto;margin-right:auto}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px 0 24px;border-bottom:1px solid #e7c77a44}
+.admin-topbar>div>span{color:#e7c77a;font:800 9px Arial,sans-serif;letter-spacing:.2em}.admin-topbar h1{margin:8px 0 4px;color:#fff0d4;font-size:clamp(24px,4vw,37px)}.admin-topbar p{margin:0;color:#d8bcae;font:12px Arial,sans-serif}
+.admin-logout{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #e7c77a66;border-radius:9px;background:#ffffff0d;color:#fff1d9;font:700 11px Arial,sans-serif;cursor:pointer}
+.admin-welcome{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:28px;margin-bottom:18px}.admin-welcome h2{margin:6px 0;color:#fff2d8;font-size:29px}.admin-welcome p:not(.admin-kicker){margin:0;color:#d5bdb1;font:12px Arial,sans-serif}
+.admin-role-chip{display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #e7c77a66;border-radius:30px;color:#f1d28a;background:#ffffff0b;font:800 9px Arial,sans-serif;letter-spacing:.1em}
+.admin-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.admin-tool-card,.admin-student-card{padding:21px;border:1px solid #e7c77a55;border-radius:15px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 15px 40px #10060b44;backdrop-filter:blur(10px)}
+.admin-tool-icon{display:grid;width:42px;height:42px;place-items:center;border:1px solid #e7c77a55;border-radius:12px;background:#e7c77a18;color:#f2d18b}
+.admin-tool-card h3{margin:13px 0 5px;color:#fff1d9;font-size:18px}.admin-tool-card p,.admin-control-group p{margin:0 0 13px;color:#d4bdb0;font:12px/1.55 Arial,sans-serif}
+.admin-primary-button{min-height:40px;margin-top:2px;font-size:11px}
+.admin-lookup-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.admin-lookup-form .admin-primary-button{margin:0}
+.admin-scanner-wrap{margin-top:14px;padding:12px;border:1px solid #e7c77a55;border-radius:10px;background:#170d17}.admin-scanner-wrap>div{width:100%;overflow:hidden}.admin-scanner-wrap p{margin:8px 0 0;color:#f2d18a}
+.admin-student-card{margin-top:20px;animation:admin-enter .4s both}
+.admin-student-heading{display:flex;align-items:center;gap:14px}.admin-student-avatar{display:grid;width:52px;height:52px;place-items:center;border:1px solid #e7c77a88;border-radius:50%;background:#e7c77a20;color:#f4d58d}
+.admin-student-heading span{color:#e7c77a;font:800 9px Arial,sans-serif;letter-spacing:.16em}.admin-student-heading h2{margin:4px 0;color:#fff1d8;font-size:25px}.admin-student-heading p{margin:0;color:#d4bdb0;font:11px Arial,sans-serif;overflow-wrap:anywhere}
+.admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0;padding:15px;border:1px solid #e7c77a33;border-radius:12px;background:#190e18aa}
+.admin-stats>div{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:4px 8px;color:#f0d08a}.admin-stats span{color:#d7bdae;font:800 8px Arial,sans-serif;letter-spacing:.13em}.admin-stats b{grid-column:2;color:#fff2d8;font-size:28px}
+.admin-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.admin-control-group{padding:15px;border:1px solid #e7c77a33;border-radius:11px;background:#ffffff08}.admin-control-group h3{margin:0 0 6px;color:#f7dfad;font-size:15px}
+.admin-inline-control{display:flex;align-items:center;gap:8px;max-width:230px}.admin-inline-control button{display:grid;width:38px;height:38px;place-items:center;border:1px solid #e7c77a66;border-radius:8px;background:#e7c77a18;color:#f5d995;cursor:pointer}.admin-inline-control input{text-align:center}
+.admin-mode-switch,.admin-presets{display:flex;gap:8px;margin:10px 0}.admin-mode-switch button,.admin-presets button{padding:9px 12px;border:1px solid #e7c77a55;border-radius:8px;background:#ffffff0a;color:#f5e3c7;font:700 11px Arial,sans-serif;cursor:pointer}.admin-mode-switch button.active,.admin-presets button.selected,.admin-presets button:hover{background:#e7c77a;color:#321621}
+.admin-points-input{max-width:240px}
+.admin-save-button{width:100%;margin-top:16px}
+.admin-dashboard-footer{text-align:center;margin:24px auto 0;color:#d6b99c;font:10px Arial,sans-serif}
+@media(max-width:700px){.admin-workshop{padding:28px 14px 38px}.admin-login-card{margin-top:6vh;padding:28px 21px}.admin-tools-grid,.admin-controls{grid-template-columns:1fr}.admin-topbar{align-items:flex-start}.admin-welcome{align-items:flex-start;flex-direction:column}.admin-lookup-form{grid-template-columns:1fr}.admin-student-heading h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.admin-workshop:before,.admin-lights i,.admin-login-card,.admin-student-card{animation:none!important}}
