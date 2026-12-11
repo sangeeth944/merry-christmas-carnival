@@ -292,7 +292,7 @@ export function QRPass({ student, selectedPack }: { student: Student | null; sel
   const [qrReady, setQrReady] = useState(false);
   const [qrError, setQrError] = useState("");
   useEffect(() => {
-    if (!student?.short_id) return;
+    if (!student?.uid) return;
     let cancelled = false;
     const render = () => {
       const target = document.getElementById("student-qr-code");
