@@ -322,8 +322,8 @@ export function CarnivalQRDashboard({ student }: { student: Student | null }) {
   const [selectedPack, setSelectedPack] = useState<{ tickets: number; price: number; label: string } | null>(null);
   const packs = [
     { tickets: 1, price: 1, label: "ONLY" },
-    { tickets: 15, price: 20, label: "SPECIAL!" },
-    { tickets: 20, price: 40, label: "BEST VALUE!" },
+    { tickets: 20, price: 15, label: "SPECIAL!" },
+    { tickets: 40, price: 20, label: "BEST VALUE!" },
   ];
   function choosePack(pack: typeof packs[number]) {
     setSelectedPack({ tickets: pack.tickets, price: pack.price, label: pack.label });
@@ -358,7 +358,7 @@ export function CarnivalQRDashboard({ student }: { student: Student | null }) {
       <h2 id="carnival-ticket-title">BUY CARNIVAL TICKETS - SPECIAL PACKS!</h2>
       <div className="carnival-ticket-packs">
         {packs.map((pack) => <article className="carnival-ticket-pack" key={pack.tickets}>
-          <div className="carnival-ticket-pack-main"><span className="carnival-ticket-icon">🎟️</span><strong>{pack.tickets}</strong><small>{pack.tickets === 1 ? "TICKET" : "TICKETS"}</small></div>
+          <div className="carnival-ticket-pack-main"><span className="carnival-ticket-icon">🎟️</span><span className="carnival-ticket-count"><strong>{pack.tickets}</strong><small>{pack.tickets === 1 ? "TICKET" : "TICKETS"}</small></span></div>
           <div className="carnival-ticket-price"><strong>₹{pack.price}</strong><span>{pack.label}</span></div>
           <button type="button" className="carnival-ticket-buy" onClick={() => choosePack(pack)}>BUY NOW <ChevronRight size={16}/></button>
         </article>)}
