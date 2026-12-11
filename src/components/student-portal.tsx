@@ -249,7 +249,7 @@ export function QRPass({ student }: { student: Student | null }) {
       const qr = (window as any).QRCode;
       if (!target || !qr) return false;
       target.innerHTML = "";
-      new qr(target, { text: student.short_id || student.uid, width: 220, height: 220, colorDark: "#102b27", colorLight: "#fffdf5", correctLevel: qr.CorrectLevel.H });
+      new qr(target, { text: student.uid, width: 220, height: 220, colorDark: "#102b27", colorLight: "#fffdf5", correctLevel: qr.CorrectLevel.H });
       if (!cancelled) setQrReady(true);
       return true;
     };
