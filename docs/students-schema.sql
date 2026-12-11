@@ -72,6 +72,13 @@ create table if not exists public.student_leaderboard (
   updated_at timestamptz not null default now()
 );
 
+-- Ensure upgraded projects have the public profile fields before triggers/backfills use them.
+alter table public.students add column if not exists batch_year text;
+alter table public.students add column if not exists short_id text;
+alter table public.students add column if not exists avatar_url text;
+alter table public.student_leaderboard add column if not exists batch_year text;
+alter table public.student_leaderboard add column if not exists avatar_url text;
+
 alter table public.student_leaderboard enable row level security;
 drop policy if exists "Authenticated users can read public leaderboard" on public.student_leaderboard;
 create policy "Authenticated users can read public leaderboard"
