@@ -12,6 +12,7 @@ create table if not exists public.admins (
   created_at timestamptz not null default now(),
   constraint game_admin_requires_game check (role <> 'game_admin' or nullif(trim(game_name),'') is not null)
 );
+create unique index if not exists admins_login_id_case_insensitive on public.admins(lower(login_id));
 alter table public.admins enable row level security;
 revoke all on public.admins from anon, authenticated;
 
