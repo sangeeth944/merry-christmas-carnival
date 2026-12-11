@@ -20,8 +20,8 @@ function AdminDashboard() {
   const [busy,setBusy] = useState(false);
   const [notice,setNotice] = useState("");
   const [scannerOpen,setScannerOpen] = useState(false);
-  const [ticketDelta,setTicketDelta] = useState("1");
-  const [pointValue,setPointValue] = useState("10");
+  const [ticketDelta,setTicketDelta] = useState("0");
+  const [pointValue,setPointValue] = useState("");
   const [pointMode,setPointMode] = useState<"add"|"set">("add");
   const [scannerMessage,setScannerMessage] = useState("");
   const scannerRef = useRef<any>(null);
