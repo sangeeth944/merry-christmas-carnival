@@ -281,7 +281,7 @@ export function QRPass({ student }: { student: Student | null }) {
         <h2>{student?.name || "Carnival Student"}</h2>
         <p className="portal-pass-batch">{student?.batch_year || student?.batch || "STUDENT"} · VERIFIED STUDENT</p>
         <div className="portal-pass-divider" />
-        <div className="portal-pass-id"><span>STUDENT ID</span><b>{student?.short_id || student?.uid || "—"}</b></div>
+        <div className="portal-pass-id"><span>STUDENT ID</span><b>{student?.short_id || "Preparing ID…"}</b></div>
         <p className="portal-pass-note">Keep this code ready. Let the Christmas fun begin!</p>
       </article>
       <div className="portal-qr-stats"><b>{student?.tickets ?? 0}<small>TICKETS LEFT</small></b><b>{student?.points ?? 0}<small>CURRENT POINTS</small></b></div>
