@@ -171,7 +171,7 @@ declare candidate text;
 begin
   if new.short_id is null or new.short_id = '' then
     loop
-      candidate := upper(substr(encode(gen_random_bytes(5), 'hex'), 1, 6));
+      candidate := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6));
       exit when not exists (select 1 from public.students where short_id = candidate);
     end loop;
     new.short_id := candidate;
