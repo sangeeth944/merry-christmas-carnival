@@ -208,48 +208,14 @@ export function StudentGreeting({ name }: { name: string }) {
 export function HomeDashboard({ student, leaderboard, rank, loading, error }: {
   student: Student | null; leaderboard: LeaderboardStudent[]; rank: number | null; loading: boolean; error: string;
 }) {
-  const topThree = leaderboard.slice(0, 3);
-  return (
-    <>
-      <StudentGreeting name={student?.name || ""} />
-      {error && <div className="portal-error">{error}</div>}
-      <section className="portal-stat-grid">
-        <article className="portal-glass-card portal-ticket-card">
-          <div className="portal-card-icon"><Ticket size={21} /></div>
-          <span className="portal-card-label">YOUR TICKETS</span>
-          <div className="portal-stat-value">{loading ? "—" : student?.tickets ?? 0}<small>Tickets Left</small></div>
-          <p>Ready for carnival adventures?</p>
-          <a className="portal-gold-button" href="/my-qr">Buy Ticket <ChevronRight size={17} /></a>
-        </article>
-        <article className="portal-glass-card portal-score-card">
-          <div className="portal-card-icon"><Zap size={21} /></div>
-          <span className="portal-card-label">YOUR CARNIVAL SCORE</span>
-          <div className="portal-score-number" key={student?.points ?? 0}>{loading ? "—" : student?.points ?? 0}<small>POINTS</small></div>
-          <div className="portal-score-track"><i style={{ width: `${Math.min(100, (student?.points ?? 0) % 101)}%` }} /></div>
-          <p>Your points update live as you play.</p>
-          <RankPill rank={rank} />
-        </article>
-      </section>
-
-      <section className="portal-lower-grid">
-        <article className="portal-glass-card portal-qr-teaser">
-          <div className="portal-section-heading"><div><span className="portal-card-label">YOUR ENTRY PASS</span><h2>My Carnival QR</h2></div><QrCode size={25} /></div>
-          <p>One unique code. Your carnival identity. Show it at the event desk.</p>
-          <a href="/my-qr" className="portal-outline-button">View My QR <ChevronRight size={16} /></a>
-        </article>
-        <article className="portal-glass-card portal-mini-leaderboard">
-          <div className="portal-section-heading"><div><span className="portal-card-label">THE NORTH POLE HONOURS</span><h2>Top 3 right now</h2></div><Trophy size={25} /></div>
-          {topThree.length ? topThree.map((entry, index) => (
-            <div className="portal-mini-row" key={entry.uid}><span className={index === 0 ? "portal-medal gold" : "portal-medal"}>{index + 1}</span><b>{entry.name}</b><strong>{entry.points} pts</strong></div>
-          )) : <p className="portal-muted">{loading ? "Loading live scores…" : "Scores will appear here once students start playing."}</p>}
-          <a className="portal-text-link" href="/leaderboard">View full leaderboard <ChevronRight size={15} /></a>
-        </article>
-      </section>
-      <div className="portal-footnote"><Snowflake size={13} /> A little magic, a little friendly competition. <Snowflake size={13} /></div>
-    </>
-  );
+  const games = [{name:'Bucket Ball Toss',icon:'🪣',points:'Max 100 pts'},{name:'Bottle Flip Challenge',icon:'🍾',points:'Max 120 pts'},{name:'Ring the Reindeer',icon:'🦌',points:'Max 150 pts'},{name:'Snowball Dart',icon:'🎯',points:'Max 100 pts'}];
+  return <><div className='portal-dashboard-head'><div className='portal-greeting portal-greeting-left'><div className='portal-eyebrow'><Sparkles size={13}/> STUDENT PORTAL</div><h1>Merry Christmas,<br/>{student?.name?.split(' ')[0] || 'Friend'}! 🎅</h1></div><div className='portal-score-chip'><small>CURRENT SCORE</small><b>{student?.points ?? 0} pts</b></div></div>
+  {error && <div className='portal-error'>{error}</div>}
+  <section className='portal-wallet-card'><div className='portal-wallet-top'><span>♧ GAME TICKET WALLET</span><b>₹1/ticket</b></div><h2>{loading ? '—' : student?.tickets ?? 0} Game Tickets Left</h2><div className='portal-wallet-actions'><a className='portal-gold-button' href='/my-qr'><Ticket size={15}/> Buy Ticket</a><a className='portal-wallet-qr' href='/my-qr'><QrCode size={15}/> My Player QR</a></div><small>Max 10 tickets per purchase</small></section>
+  <section className='portal-dashboard-board'><div className='portal-section-heading'><div><span className='portal-card-label'>LIVE CARNIVAL SCORES</span><h2>Scoreboard &amp; Leaderboard</h2></div><Trophy size={24}/></div><div className='portal-board-score'><span>YOUR SCORE / COINS</span><b>{student?.points ?? 0} <small>PTS</small></b><RankPill rank={rank}/></div><div className='portal-live-list'>{leaderboard.slice(0,6).map((entry,index)=><div className='portal-live-entry' key={entry.uid}><span className='portal-medal'>{index+1}</span>{entry.avatar_url ? <img className='portal-live-avatar' src={entry.avatar_url} alt=''/> : <span className='portal-live-avatar'>{entry.name.slice(0,1).toUpperCase()}</span>}<b>{entry.name} <small>({entry.batch_year || '—'})</small></b><strong>{entry.points} pts</strong></div>)}</div><a className='portal-text-link' href='/leaderboard'>View full leaderboard <ChevronRight size={15}/></a></section>
+  <section className='portal-games-section'><div className='portal-section-heading'><div><span className='portal-card-label'>OUTDOOR STALLS</span><h2>Games</h2></div></div><div className='portal-games-grid'>{games.map((game,index)=><article className='portal-game-card' key={game.name} style={{animationDelay:(index*90)+'ms'}}><div className='portal-game-art'>{game.icon}</div><b>{game.name}</b><div><span>1 Ticket</span><small>{game.points}</small></div></article>)}</div></section>
+  <div className='portal-footnote'><Snowflake size={13}/> A little magic, a little friendly competition. <Snowflake size={13}/></div></>;
 }
-
 export function QRPass({ student }: { student: Student | null }) {
   const [qrReady, setQrReady] = useState(false);
   const [qrError, setQrError] = useState("");
