@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import {
-  Award, ChevronRight, CircleHelp, Home, LogOut, Menu, QrCode, Menu,
+  Award, Camera, ChevronRight, CircleHelp, Home, LogOut, Menu, QrCode,
   Snowflake, Sparkles, Ticket, Trophy, X, Zap,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
