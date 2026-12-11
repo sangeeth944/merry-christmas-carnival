@@ -191,10 +191,11 @@ function AuthPage() {
       if (mode === "signup") {
         const name = String(formData.get("name") ?? "").trim();
         const batch = String(formData.get("batch") ?? "").trim();
+        const batchYear = String(formData.get("batch_year") ?? "").trim();
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { data: { name, batch } },
+          options: { data: { name, batch, batch_year: batchYear } },
         });
 
         if (error) throw error;
@@ -335,16 +336,9 @@ function AuthPage() {
 
               {mode === "signup" && (
                 <>
-                  <label className="field-label" htmlFor="student-year-batch">Year/Batch</label>
-                  <input
-                    autoComplete="off"
-                    className="student-input"
-                    id="student-year-batch"
-                    maxLength={80}
-                    name="batch"
-                    placeholder="Enter your year and batch"
-                    required
-                  />
+                  <label className="field-label" htmlFor="student-year-batch">Batch Year</label>
+                  <input autoComplete="off" className="student-input" id="student-year-batch" maxLength={4} name="batch_year" placeholder="e.g. 2026" pattern="[0-9]{4}" required />
+                  <input type="hidden" name="batch" value="student" />
                 </>
               )}
 
