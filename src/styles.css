@@ -1323,11 +1323,7 @@ input {
 @media(max-width:700px){.admin-workshop{padding:28px 14px 38px}.admin-login-card{margin-top:6vh;padding:28px 21px}.admin-tools-grid,.admin-controls{grid-template-columns:1fr}.admin-topbar{align-items:flex-start}.admin-welcome{align-items:flex-start;flex-direction:column}.admin-lookup-form{grid-template-columns:1fr}.admin-student-heading h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.admin-workshop:before,.admin-lights i,.admin-login-card,.admin-student-card{animation:none!important}}
 
-
-/* Reference-inspired student home: Christmas Carnival gift shelf and ticket packs */
-.portal-shell{background:#07152f}
-.portal-winter{position:fixed!important;inset:0!important;min-height:100vh;pointer-events:none}
-.portal-content{position:relative;z-index:2;width:min(100%,760px);padding-top:24px;padding-bottom:110px}
+/* Christmas Carnival layout is scoped to the My QR tab only. */
 .carnival-reference-hero{text-align:center;padding:8px 12px 22px}
 .carnival-reference-brand{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:0 auto 22px;padding:12px 24px;border:3px solid #e8c779;border-radius:16px;background:linear-gradient(145deg,#8b2936,#481b2b 72%);box-shadow:0 0 0 4px #572638,0 9px 24px #0008,inset 0 1px #fff8;transform:rotate(-1deg);color:#fff0c6;text-shadow:0 3px 5px #290d16}
 .carnival-reference-brand>span{font-size:25px}
@@ -1335,12 +1331,12 @@ input {
 .carnival-reference-brand strong{display:block;color:#f3d58b;font-size:1.12em}
 .carnival-student-welcome h1{margin:0;color:#fff5dc;font:900 clamp(17px,4vw,23px) Arial,sans-serif;text-shadow:0 2px 8px #000}
 .carnival-student-welcome p{margin:7px 0 0;color:#f7e7bd;font:700 13px Arial,sans-serif}
-.carnival-student-welcome p strong,.carnival-rank{color:#f4d77f}
+.carnival-student-welcome p strong{color:#f4d77f}
 .carnival-gift-section,.carnival-qr-section,.carnival-ticket-section{margin:14px 0 22px;padding:18px 14px;border:1px solid #e8c7798a;border-radius:15px;background:linear-gradient(145deg,#081b39d9,#10162ee8);box-shadow:0 15px 40px #0007,inset 0 1px #fff2;backdrop-filter:blur(9px)}
 .carnival-gift-heading{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 15px;color:#ffe7a6;text-align:center}
 .carnival-gift-heading h2{margin:0;font:900 clamp(13px,3.2vw,18px) Arial,sans-serif;text-shadow:0 2px 6px #000}
 .carnival-gift-heading>span{color:#e9c36b}
-.carnival-gift-shelf{position:relative;display:grid;gap:5px;padding:12px 10px 15px;border:5px solid #b47a30;border-bottom-width:11px;border-radius:9px;background:linear-gradient(90deg,#63351e,#bd8438 12%,#71401f 18%,#9d672c 50%,#5b321d 85%,#d29b4c);box-shadow:inset 0 0 0 2px #f0ca75,0 8px 0 #4c2b20,0 13px 20px #0008}
+.carnival-gift-shelf{display:grid;gap:5px;padding:12px 10px 15px;border:5px solid #b47a30;border-bottom-width:11px;border-radius:9px;background:linear-gradient(90deg,#63351e,#bd8438 12%,#71401f 18%,#9d672c 50%,#5b321d 85%,#d29b4c);box-shadow:inset 0 0 0 2px #f0ca75,0 8px 0 #4c2b20,0 13px 20px #0008}
 .carnival-shelf-row{display:flex;align-items:center;justify-content:space-around;gap:5px;min-height:72px;padding:7px 4px;border-bottom:7px solid #d29a4b;border-radius:3px;background:linear-gradient(180deg,#f0c16b30,#291b18aa);box-shadow:inset 0 -3px 0 #60391f}
 .carnival-shelf-row span{display:grid;place-items:center;min-width:0;font-size:clamp(25px,7vw,43px);filter:drop-shadow(0 4px 3px #0008)}
 .carnival-gift-presents{display:flex;align-items:end;justify-content:space-around;margin-top:12px;font-size:clamp(28px,7vw,43px);filter:drop-shadow(0 5px 4px #0008)}
@@ -1351,9 +1347,7 @@ input {
 .carnival-qr-section .portal-qr-pass{margin:0 auto;max-width:380px}
 .carnival-qr-instruction{margin:15px 0 0;color:#ffe7a6;font:900 clamp(12px,3vw,16px) Arial,sans-serif;text-shadow:0 2px 5px #000;letter-spacing:.025em}
 .carnival-ticket-section{text-align:center}
-.carnival-ticket-section>h2{margin:6px 0;color:#fff1cb;font:900 clamp(17px,4vw,23px) Arial,sans-serif;text-shadow:0 2px 7px #000}
-.carnival-ticket-balance{margin:8px 0 16px;color:#d8e2ee;font-size:12px}
-.carnival-ticket-balance strong{color:#f4d77f;font-size:17px}
+.carnival-ticket-section>h2{margin:6px 0 16px;color:#fff1cb;font:900 clamp(17px,4vw,23px) Arial,sans-serif;text-shadow:0 2px 7px #000}
 .carnival-ticket-packs{display:grid;gap:12px}
 .carnival-ticket-pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,.48fr);overflow:hidden;border:2px solid #5fb85e;border-radius:12px;background:linear-gradient(145deg,#2e9b4b,#12542f);box-shadow:0 7px 17px #0006,inset 0 1px #ffffff66}
 .carnival-ticket-pack-main{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;align-items:center;justify-items:center;gap:0 9px;padding:12px 8px;color:#fff}
