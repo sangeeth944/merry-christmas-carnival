@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 
 type AccessMode = "signin" | "signup";
@@ -165,6 +166,7 @@ function AuthPage() {
   const [mode, setMode] = useState<AccessMode>("signin");
   const [introComplete, setIntroComplete] = useState(false);
   const [notice, setNotice] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -176,9 +178,45 @@ function AuthPage() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setNotice("Student account access is being connected.");
+    setNotice("");
+    setIsSubmitting(true);
+
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email") ?? "").trim().toLowerCase();
+    const password = String(formData.get("password") ?? "");
+
+    try {
+      if (mode === "signup") {
+        const name = String(formData.get("name") ?? "").trim();
+        const batch = String(formData.get("batch") ?? "").trim();
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { data: { name, batch } },
+        });
+
+        if (error) throw error;
+        if (data.session) {
+          window.location.assign("/home");
+          return;
+        }
+
+        setNotice("Account created. Please verify your email, then sign in. To skip email verification, disable Confirm email in Supabase Authentication settings.");
+        return;
+      }
+
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (!data.session) throw new Error("Sign in did not create a session. Please try again.");
+      window.location.assign("/home");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+      setNotice(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const changeMode = (nextMode: AccessMode) => {
@@ -303,7 +341,7 @@ function AuthPage() {
                     className="student-input"
                     id="student-year-batch"
                     maxLength={80}
-                    name="year_batch"
+                    name="batch"
                     placeholder="Enter your year and batch"
                     required
                   />
@@ -322,8 +360,8 @@ function AuthPage() {
                 type="password"
               />
 
-              <button className="submit-access" type="submit">
-                <span>{mode === "signin" ? "Sign In" : "Sign Up"}</span>
+              <button className="submit-access" type="submit" disabled={isSubmitting}>
+                <span>{isSubmitting ? "Please wait…" : mode === "signin" ? "Sign In" : "Sign Up"}</span>
                 <span className="submit-arrow" aria-hidden="true">↗</span>
               </button>
               <p className="form-notice" aria-live="polite">{notice}</p>
