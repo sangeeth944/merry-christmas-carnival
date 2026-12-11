@@ -1363,3 +1363,43 @@ input {
 .carnival-selected-pack{margin:12px 0 0;padding:9px;border:1px solid #d7b65c;border-radius:8px;background:#4a2c28;color:#ffe3a0;font:700 11px Arial,sans-serif}
 @media(min-width:680px){.carnival-ticket-packs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.carnival-ticket-pack{grid-template-columns:1fr;grid-template-rows:1fr auto auto}.carnival-ticket-price{border-left:0;border-top:2px solid #e7c779;min-height:80px}.carnival-ticket-pack-main{min-height:105px}.carnival-ticket-buy{grid-column:1}}
 @media(max-width:420px){.carnival-gift-section,.carnival-qr-section,.carnival-ticket-section{padding:15px 10px}.carnival-ticket-pack-main{gap:0 5px}.carnival-ticket-price span{font-size:9px}}
+
+/* Fine alignment requested for the My QR carnival header and ticket quantities. */
+.carnival-student-welcome h1,
+.carnival-student-welcome h1 span:not(:first-child) {
+  font-family: Arial, sans-serif;
+  font-size: clamp(17px, 4vw, 23px) !important;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.carnival-ticket-pack-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+}
+.carnival-ticket-icon {
+  flex: 0 0 auto;
+  font-size: clamp(29px, 7vw, 40px);
+  transform: none;
+}
+.carnival-ticket-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.carnival-ticket-count strong {
+  align-self: center;
+}
+.carnival-ticket-count small {
+  align-self: center;
+  margin-top: 4px;
+}
+@media (min-width: 680px) {
+  .carnival-ticket-pack-main {
+    justify-content: center;
+  }
+}
