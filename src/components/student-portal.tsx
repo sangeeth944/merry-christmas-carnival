@@ -20,6 +20,8 @@ export type LeaderboardStudent = { uid: string; name: string; points: number };
 export function useStudentPortalData() {
   const [student, setStudent] = useState<Student | null>(null);
   const [leaderboard, setLeaderboard] = useState<LeaderboardStudent[]>([]);
+  const [rank, setRank] = useState<number | null>(null);
+  const [totalStudents, setTotalStudents] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
@@ -41,9 +43,11 @@ export function useStudentPortalData() {
 
       const uid = sessionData.session.user.id;
       const db = supabase as any;
-      const [studentResult, boardResult] = await Promise.all([
+      const [studentResult, boardResult, rankResult, countResult] = await Promise.all([
         db.from("students").select("uid,name,email,batch,tickets,points").eq("uid", uid).maybeSingle(),
-        db.from("student_leaderboard").select("uid,name,points").order("points", { ascending: false }).order("name", { ascending: true }),
+        db.from("student_leaderboard").select("uid,name,points").order("points", { ascending: false }).order("name", { ascending: true }).limit(10),
+        db.rpc("get_student_rank", { p_student_uid: uid }),
+        db.from("student_leaderboard").select("uid", { count: "exact", head: true }),
       ]);
 
       if (!alive) return;
@@ -54,6 +58,10 @@ export function useStudentPortalData() {
       } else {
         setLeaderboard((boardResult.data ?? []) as LeaderboardStudent[]);
       }
+      if (rankResult.error) setError((current) => current || rankResult.error.message);
+      else setRank(rankResult.data as number);
+      if (countResult.error) setError((current) => current || countResult.error.message);
+      else setTotalStudents(countResult.count ?? 0);
       setLoading(false);
 
       channel = supabase
@@ -82,13 +90,7 @@ export function useStudentPortalData() {
     };
   }, [refreshKey]);
 
-  const rank = useMemo(() => {
-    if (!student) return null;
-    const higherScores = leaderboard.filter((entry) => entry.points > student.points).length;
-    return higherScores + 1;
-  }, [leaderboard, student]);
-
-  return { student, leaderboard, rank, loading, error, refresh };
+  return { student, leaderboard, rank, totalStudents, loading, error, refresh };
 }
 
 function WinterBackdrop() {
@@ -296,13 +298,13 @@ export function QRPass({ student }: { student: Student | null }) {
   );
 }
 
-export function LiveLeaderboard({ leaderboard, student, rank, loading }: {
-  leaderboard: LeaderboardStudent[]; student: Student | null; rank: number | null; loading: boolean;
+export function LiveLeaderboard({ leaderboard, student, rank, totalStudents, loading }: {
+  leaderboard: LeaderboardStudent[]; student: Student | null; rank: number | null; totalStudents: number; loading: boolean;
 }) {
   return (
     <>
       <div className="portal-greeting"><div className="portal-eyebrow"><Sparkles size={13} /> LIVE FROM THE NORTH POLE</div><h1>Leaderboard<span>🏆</span></h1><p>Every point counts. Every game changes the story.</p></div>
-      <div className="portal-leaderboard-summary portal-glass-card"><div><span className="portal-card-label">YOUR OVERALL POSITION</span><strong>{rank ? `#${rank}` : "—"}</strong><small>out of {leaderboard.length} students</small></div><div className="portal-your-score"><span>YOUR SCORE</span><b>{student?.points ?? 0} <small>pts</small></b></div></div>
+      <div className="portal-leaderboard-summary portal-glass-card"><div><span className="portal-card-label">YOUR OVERALL POSITION</span><strong>{rank ? `#${rank}` : "—"}</strong><small>out of {totalStudents} students</small></div><div className="portal-your-score"><span>YOUR SCORE</span><b>{student?.points ?? 0} <small>pts</small></b></div></div>
       <section className="portal-glass-card portal-leaderboard-card">
         <div className="portal-section-heading"><div><span className="portal-card-label">THE FESTIVE 10</span><h2>Top 10 Students</h2></div><span className="portal-live"><i /> LIVE</span></div>
         {loading && <p className="portal-muted">Loading live leaderboard…</p>}

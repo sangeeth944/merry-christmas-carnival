@@ -121,3 +121,27 @@ begin
   end if;
 end;
 $$;
+
+
+-- Overall rank is calculated in the database so it remains correct even when
+-- the college has more rows than the Supabase REST API's default row limit.
+create or replace function public.get_student_rank(p_student_uid uuid)
+returns integer
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select case
+    when exists (select 1 from public.student_leaderboard where uid = p_student_uid)
+    then (
+      select count(*)::integer + 1
+      from public.student_leaderboard mine
+      join public.student_leaderboard other on other.points > mine.points
+      where mine.uid = p_student_uid
+    )
+    else null
+  end;
+$$;
+
+grant execute on function public.get_student_rank(uuid) to authenticated;
