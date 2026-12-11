@@ -141,8 +141,12 @@ export function PortalFrame({ children, student, active = "home" }: {
   children: ReactNode; student: Student | null; active?: "home" | "leaderboard" | "qr" | "settings";
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [batchYear, setBatchYear] = useState(student?.batch_year || student?.batch || "");
+  const [profileNotice, setProfileNotice] = useState("");
   const location = useLocation();
   const name = student?.name?.trim() || "Carnival Student";
+  const avatar = student?.avatar_url || "";
 
   async function signOut() {
     await supabase.auth.signOut();
@@ -157,7 +161,7 @@ export function PortalFrame({ children, student, active = "home" }: {
         <div className="portal-header-right">
           <span className="portal-live"><i /> LIVE CARNIVAL</span>
           <button className="portal-menu-button" onClick={() => setDrawerOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
-          <div className="portal-avatar">{name.slice(0, 1).toUpperCase()}</div>
+          <button className="portal-avatar portal-avatar-button" onClick={() => { setBatchYear(student?.batch_year || student?.batch || ""); setProfileNotice(""); setProfileOpen(true); }} aria-label="Edit profile">{avatar ? <img src={avatar} alt="" /> : name.slice(0, 1).toUpperCase()}</button>
         </div>
       </header>
 
@@ -174,11 +178,33 @@ export function PortalFrame({ children, student, active = "home" }: {
         </Link>
       </nav>
 
+      {profileOpen && (
+        <div className="portal-drawer-backdrop" onClick={() => setProfileOpen(false)}>
+          <section className="portal-profile-modal" onClick={(event) => event.stopPropagation()}>
+            <div className="portal-section-heading"><div><span className="portal-card-label">YOUR PROFILE</span><h2>Update your details</h2></div><button onClick={() => setProfileOpen(false)} aria-label="Close"><X /></button></div>
+            <label className="portal-profile-upload"><Camera size={17}/> Upload profile picture<input type="file" accept="image/png,image/jpeg,image/webp" onChange={async (event) => {
+              const file = event.target.files?.[0]; if (!file || !student) return;
+              if (file.size > 3 * 1024 * 1024) { setProfileNotice("Choose an image under 3 MB."); return; }
+              const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
+              const path = student.uid + "/" + crypto.randomUUID() + "." + ext;
+              const { error: uploadError } = await supabase.storage.from("avatars").upload(path, file, { upsert: true, contentType: file.type });
+              if (uploadError) { setProfileNotice(uploadError.message); return; }
+              const url = supabase.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+              const { error: saveError } = await (supabase as any).from("students").update({ avatar_url: url }).eq("uid", student.uid);
+              setProfileNotice(saveError ? saveError.message : "Profile picture updated.");
+            }}/></label>
+            <label className="portal-card-label" htmlFor="profile-batch-year">BATCH YEAR</label>
+            <input id="profile-batch-year" className="portal-profile-input" value={batchYear} maxLength={4} placeholder="2026" onChange={(event) => setBatchYear(event.target.value)}/>
+            <button className="portal-gold-button" onClick={async () => { if (!student) return; const { error: saveError } = await (supabase as any).from("students").update({ batch_year: batchYear, batch: batchYear }).eq("uid", student.uid); setProfileNotice(saveError ? saveError.message : "Batch year saved."); }}>Save batch year</button>
+            {profileNotice && <p className="portal-muted">{profileNotice}</p>}
+          </section>
+        </div>
+      )}
       {drawerOpen && (
         <div className="portal-drawer-backdrop" onClick={() => setDrawerOpen(false)}>
           <aside className="portal-drawer" onClick={(event) => event.stopPropagation()}>
             <div className="portal-drawer-head"><span>YOUR CARNIVAL</span><button onClick={() => setDrawerOpen(false)} aria-label="Close menu"><X /></button></div>
-            <div className="portal-drawer-profile"><div className="portal-avatar portal-avatar-large">{name.slice(0, 1).toUpperCase()}</div><div><b>{name}</b><small>{student?.batch || "Student"}</small></div></div>
+            <div className="portal-drawer-profile"><div className="portal-avatar portal-avatar-large">{avatar ? <img src={avatar} alt="" /> : name.slice(0, 1).toUpperCase()}</div><div><b>{name}</b><small>{student?.batch || "Student"}</small></div></div>
             <a href="/home"><Home size={18} /> Home <ChevronRight size={16} /></a>
             <a href="/my-qr"><QrCode size={18} /> My QR <ChevronRight size={16} /></a>
             <a href="/leaderboard"><Trophy size={18} /> Leaderboard <ChevronRight size={16} /></a>
