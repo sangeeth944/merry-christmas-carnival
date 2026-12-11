@@ -1216,3 +1216,53 @@ input {
 @keyframes portal-drawer-in{from{transform:translateX(30px);opacity:.5}to{transform:translateX(0);opacity:1}}
 @media(max-width:760px){.portal-header{padding:20px 20px}.portal-content{width:min(100% - 28px,600px);margin-top:12px}.portal-menu-button{display:grid}.portal-live{display:none}.portal-stat-grid,.portal-lower-grid{grid-template-columns:1fr}.portal-ticket-card,.portal-score-card{min-height:230px}.portal-greeting{margin:25px auto 26px}.portal-greeting h1{font-size:clamp(42px,11vw,62px)}.portal-bottom-nav{bottom:10px}.portal-nav-item{min-width:57px;font-size:8px}.portal-leaderboard-card{padding:20px 14px}.portal-leader-row,.portal-your-rank-row{gap:8px;padding:11px 5px}.portal-leader-name b{font-size:11px}.portal-leader-points{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.portal-winter *,.portal-winter *:before,.portal-winter *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* North Pole dashboard refresh */
+.portal-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 22px;animation:portal-fade-up .65s both}
+.portal-greeting-left{text-align:left;margin:0}
+.portal-greeting-left .portal-eyebrow{justify-content:flex-start}
+.portal-greeting-left h1{font-size:clamp(32px,5vw,52px);line-height:1.03;margin:10px 0}
+.portal-score-chip{padding:15px 19px;border:1px solid #e8c77970;border-radius:13px;background:#102d2bdc;box-shadow:0 8px 30px #0004;text-align:center}
+.portal-score-chip small,.portal-score-chip b{display:block}.portal-score-chip small{color:#e8c779;font-size:8px;letter-spacing:.14em}.portal-score-chip b{color:#fff1cf;font:700 24px Georgia,serif;margin-top:5px}
+.portal-wallet-card{position:relative;overflow:hidden;margin:0 0 20px;padding:20px 22px;border:1px solid #e6c779;border-radius:17px;background:linear-gradient(135deg,#8d2738,#541c31 72%,#3d1b2c);box-shadow:0 16px 45px #0005,inset 0 1px #fff5;animation:portal-fade-up .7s .08s both}
+.portal-wallet-card:after{content:"✦";position:absolute;right:18px;top:48px;color:#f6d98a66;font-size:54px}
+.portal-wallet-top{display:flex;justify-content:space-between;color:#f8df9d;font-size:9px;font-weight:800;letter-spacing:.15em}
+.portal-wallet-top b{font-size:10px;letter-spacing:0}
+.portal-wallet-card h2{position:relative;z-index:1;margin:12px 0 16px;color:#fff2d9;font:700 clamp(25px,4vw,38px) Georgia,serif;text-shadow:0 2px 14px #210a15}
+.portal-wallet-actions{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.portal-wallet-qr{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:41px;padding:0 15px;border:1px solid #f3d58b88;border-radius:7px;color:#fff0ca;text-decoration:none;font-size:11px;font-weight:800;background:#fff1}
+.portal-wallet-card>small{display:block;margin-top:12px;color:#f4d9b9;font-size:9px;text-align:center}
+.portal-dashboard-board,.portal-games-section{margin:18px 0;padding:20px;border:1px solid #e8d49a38;border-radius:16px;background:linear-gradient(145deg,#ffffff13,#ffffff08);box-shadow:0 16px 50px #020b1838;backdrop-filter:blur(14px);animation:portal-fade-up .75s .16s both}
+.portal-board-score{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #ffffff20}
+.portal-board-score>span{color:#c7d7d1;font-size:9px;font-weight:800;letter-spacing:.15em}
+.portal-board-score>b{color:#fff0ce;font:700 28px Georgia,serif}
+.portal-board-score>b small{font:800 9px Arial;color:#e8c779}
+.portal-board-score .portal-rank-pill{margin:0 0 0 auto}
+.portal-live-entry{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #ffffff16;animation:portal-fade-up .5s both}
+.portal-live-entry>b{flex:1;min-width:0;color:#f5f0df;font-size:12px}
+.portal-live-entry>b small{color:#b8c9c0;font-weight:500}
+.portal-live-entry>strong{color:#f2d68d;font-size:11px;white-space:nowrap}
+.portal-live-avatar{display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;object-fit:cover;border:1px solid #e8c77966;border-radius:50%;background:#e8c77920;color:#f0d58e;font-weight:700}
+.portal-games-section{animation-delay:.24s}
+.portal-games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.portal-game-card{overflow:hidden;border:1px solid #f1e4c588;border-radius:13px;background:#f3ead1;color:#17332d;box-shadow:0 8px 22px #0002;animation:portal-fade-up .6s both;transition:transform .25s,box-shadow .25s}
+.portal-game-card:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 15px 28px #0004}
+.portal-game-art{display:grid;min-height:100px;place-items:center;background:linear-gradient(135deg,#dceee4,#b9d6ca);font-size:54px;text-shadow:0 7px 10px #18372c33}
+.portal-game-card:nth-child(2) .portal-game-art{background:linear-gradient(135deg,#f5d8d2,#eabbb5)}
+.portal-game-card:nth-child(3) .portal-game-art{background:linear-gradient(135deg,#f5e7bd,#e9d49b)}
+.portal-game-card:nth-child(4) .portal-game-art{background:linear-gradient(135deg,#dcebe6,#b9d6cf)}
+.portal-game-card>b{display:block;padding:9px 10px 5px;font-size:12px}
+.portal-game-card>div:last-child{display:flex;justify-content:space-between;gap:4px;padding:0 10px 10px;font-size:9px}
+.portal-game-card>div:last-child span{padding:4px 6px;border-radius:20px;background:#eadbb6}.portal-game-card>div:last-child small{color:#60766b}
+.portal-profile-modal{position:absolute;top:50%;left:50%;width:min(420px,calc(100% - 32px));padding:22px;border:1px solid #e8c77966;border-radius:16px;background:#0b202b;box-shadow:0 20px 70px #0009;transform:translate(-50%,-50%);animation:portal-fade-up .25s both}
+.portal-profile-modal h2{margin:6px 0;color:#fff3d9;font:500 24px Georgia,serif}
+.portal-profile-modal .portal-section-heading>button{border:0;background:transparent;color:#fff}
+.portal-profile-upload{display:flex;align-items:center;gap:9px;margin:20px 0;padding:13px;border:1px dashed #e8c77977;border-radius:9px;color:#f0d58e;font-size:12px;cursor:pointer}
+.portal-profile-upload input{width:1px;height:1px;opacity:0;position:absolute}
+.portal-profile-input{display:block;width:100%;margin:8px 0 15px;padding:12px;border:1px solid #e8c77955;border-radius:8px;background:#ffffff0c;color:#fff3d9}
+.portal-avatar-button{padding:0;cursor:pointer;overflow:hidden}.portal-avatar img,.portal-avatar-large img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.portal-qr-stats{display:flex;justify-content:space-around;gap:12px;margin:18px auto 4px;padding:13px;border:1px solid #d3c49c;border-radius:10px;background:#fffaf0;color:#24453a}
+.portal-qr-stats b{font:700 22px Georgia,serif}.portal-qr-stats small{display:block;margin-top:4px;color:#8b774e;font:800 8px Arial;letter-spacing:.12em}
+@keyframes portal-fade-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.portal-dashboard-head{align-items:flex-start}.portal-score-chip{padding:11px 12px}.portal-score-chip b{font-size:19px}.portal-greeting-left h1{font-size:34px}.portal-games-grid{gap:9px}.portal-game-art{min-height:88px}.portal-game-card>b{font-size:11px}.portal-dashboard-board,.portal-games-section{padding:15px}.portal-board-score .portal-rank-pill{width:100%;margin:0}.portal-wallet-card{padding:17px}.portal-wallet-card h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.portal-dashboard-head,.portal-wallet-card,.portal-dashboard-board,.portal-games-section,.portal-game-card,.portal-profile-modal{animation:none!important}.portal-game-card:hover{transform:none}}
