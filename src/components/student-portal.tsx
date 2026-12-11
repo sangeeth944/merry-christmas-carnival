@@ -138,7 +138,7 @@ const navItems = [
 ] as const;
 
 export function PortalFrame({ children, student, active = "home" }: {
-  children: ReactNode; student: Student | null; active?: "home" | "leaderboard" | "qr" | "settings";
+  children: ReactNode; student: Student | null; active?: "home" | "leaderboard" | "qr";
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -173,9 +173,6 @@ export function PortalFrame({ children, student, active = "home" }: {
             <Icon size={19} strokeWidth={1.8} /><span>{label}</span>
           </Link>
         ))}
-        <Link to="/settings" className={active === "settings" ? "portal-nav-item is-active" : "portal-nav-item"}>
-          <Settings size={19} strokeWidth={1.8} /><span>Settings</span>
-        </Link>
       </nav>
 
       {profileOpen && (
@@ -208,7 +205,6 @@ export function PortalFrame({ children, student, active = "home" }: {
             <a href="/home"><Home size={18} /> Home <ChevronRight size={16} /></a>
             <a href="/my-qr"><QrCode size={18} /> My QR <ChevronRight size={16} /></a>
             <a href="/leaderboard"><Trophy size={18} /> Leaderboard <ChevronRight size={16} /></a>
-            <a href="/settings"><Settings size={18} /> Settings <ChevronRight size={16} /></a>
             <button className="portal-drawer-logout" onClick={() => void signOut()}><LogOut size={17} /> Sign out</button>
           </aside>
         </div>
@@ -309,7 +305,7 @@ export function LiveLeaderboard({ leaderboard, student, rank, totalStudents, loa
           const isMe = entry.uid === student?.uid;
           return <div className={isMe ? "portal-leader-row is-me" : "portal-leader-row"} key={entry.uid}>
             <span className={`portal-rank-number rank-${index + 1}`}>{index + 1}</span>
-            {entry.avatar_url ? <img className="portal-leader-avatar" src={entry.avatar_url} alt=""/> : <div className="portal-leader-avatar">{entry.name.slice(0, 1).toUpperCase()}</div>}
+            {entry.avatar_url ? <img className="portal-leader-avatar" src={entry.avatar_url} alt=""/> : {entry.avatar_url ? <img className="portal-leader-avatar" src={entry.avatar_url} alt=""/> : <div className="portal-leader-avatar">{entry.name.slice(0, 1).toUpperCase()}</div>}}
             <div className="portal-leader-name"><b>{entry.name} ({entry.batch_year || "—"}){isMe && <em>YOU</em>}</b><small>{index === 0 ? "Christmas Champion" : index === 1 ? "Santa's Silver Star" : index === 2 ? "Winter All-Star" : "Carnival contestant"}</small></div>
             <strong className="portal-leader-points">{entry.points}<small>PTS</small></strong>
           </div>;
