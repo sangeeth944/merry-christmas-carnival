@@ -1403,3 +1403,159 @@ input {
     justify-content: center;
   }
 }
+
+
+/* Carnival-wide motion system: subtle entrance, lift, pop and interactive feedback. */
+@keyframes carnival-fade-rise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes carnival-soft-pop {
+  0% { opacity: 0; transform: scale(.94); }
+  70% { opacity: 1; transform: scale(1.025); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes carnival-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(239, 199, 112, 0); }
+  50% { box-shadow: 0 0 24px rgba(239, 199, 112, .18); }
+}
+@keyframes carnival-qr-arrive {
+  0% { opacity: 0; transform: translateY(18px) rotate(-1deg) scale(.96); }
+  70% { opacity: 1; transform: translateY(-3px) rotate(.3deg) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+.portal-content > .portal-dashboard-head,
+.portal-content > .portal-wallet-card,
+.portal-content > .portal-dashboard-board,
+.portal-content > .portal-games-section,
+.portal-content > .portal-footnote,
+.portal-content > .portal-greeting,
+.portal-content > .portal-leaderboard-summary,
+.portal-content > .portal-leaderboard-card,
+.portal-content > .portal-qr-page,
+.portal-content > .carnival-reference-hero,
+.portal-content > .carnival-gift-section,
+.portal-content > .carnival-qr-section,
+.portal-content > .carnival-ticket-section {
+  animation: carnival-fade-rise .68s cubic-bezier(.2,.75,.25,1) both;
+}
+.portal-content > :nth-child(2) { animation-delay: .08s; }
+.portal-content > :nth-child(3) { animation-delay: .16s; }
+.portal-content > :nth-child(4) { animation-delay: .24s; }
+.portal-content > :nth-child(5) { animation-delay: .32s; }
+.portal-content > :nth-child(6) { animation-delay: .4s; }
+
+.portal-wallet-card,
+.portal-dashboard-board,
+.portal-games-section,
+.portal-leaderboard-summary,
+.portal-leaderboard-card,
+.portal-glass-card,
+.carnival-gift-section,
+.carnival-qr-section,
+.carnival-ticket-section {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.portal-wallet-card:hover,
+.portal-dashboard-board:hover,
+.portal-games-section:hover,
+.portal-leaderboard-summary:hover,
+.portal-leaderboard-card:hover,
+.carnival-gift-section:hover,
+.carnival-qr-section:hover,
+.carnival-ticket-section:hover {
+  transform: translateY(-4px);
+  border-color: rgba(239, 199, 112, .72);
+  box-shadow: 0 18px 42px rgba(0,0,0,.34), 0 0 22px rgba(239,199,112,.1);
+}
+.portal-gold-button,
+.portal-wallet-qr,
+.portal-ticket-buy,
+.carnival-ticket-buy,
+.portal-menu-button,
+.portal-avatar-button,
+.portal-bottom-nav a {
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), filter .22s ease, box-shadow .22s ease;
+}
+.portal-gold-button:hover,
+.portal-wallet-qr:hover,
+.portal-ticket-buy:hover,
+.carnival-ticket-buy:hover {
+  transform: translateY(-3px) scale(1.025);
+  filter: brightness(1.12);
+  box-shadow: 0 8px 20px rgba(0,0,0,.28);
+}
+.portal-gold-button:active,
+.portal-wallet-qr:active,
+.portal-ticket-buy:active,
+.carnival-ticket-buy:active,
+.portal-menu-button:active,
+.portal-avatar-button:active {
+  transform: scale(.96);
+}
+.portal-games-grid .portal-game-card {
+  animation: carnival-soft-pop .58s cubic-bezier(.2,.75,.25,1) both;
+  transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+}
+.portal-games-grid .portal-game-card:hover {
+  transform: translateY(-7px) scale(1.025);
+  filter: brightness(1.12);
+  box-shadow: 0 12px 28px rgba(0,0,0,.3);
+}
+.portal-live-entry,
+.portal-leader-row,
+.portal-your-rank-row {
+  animation: carnival-fade-rise .48s ease both;
+  transition: transform .22s ease, background-color .22s ease;
+}
+.portal-leader-row:nth-child(2) { animation-delay: .04s; }
+.portal-leader-row:nth-child(3) { animation-delay: .08s; }
+.portal-leader-row:nth-child(4) { animation-delay: .12s; }
+.portal-leader-row:nth-child(5) { animation-delay: .16s; }
+.portal-leader-row:nth-child(6) { animation-delay: .2s; }
+.portal-leader-row:nth-child(7) { animation-delay: .24s; }
+.portal-leader-row:nth-child(8) { animation-delay: .28s; }
+.portal-leader-row:nth-child(9) { animation-delay: .32s; }
+.portal-leader-row:nth-child(10) { animation-delay: .36s; }
+.portal-leader-row:hover,
+.portal-live-entry:hover,
+.portal-your-rank-row:hover { transform: translateX(4px); }
+.carnival-reference-brand { animation: carnival-soft-pop .8s cubic-bezier(.2,.8,.2,1) both, carnival-glow-pulse 4s ease-in-out 1s infinite; }
+.carnival-gift-section { animation-delay: .1s; }
+.carnival-shelf-row { transition: filter .25s ease, transform .25s ease; }
+.carnival-shelf-row:hover { filter: brightness(1.16); transform: translateY(-2px); }
+.carnival-qr-section { scroll-margin-top: 24px; }
+.carnival-qr-section .portal-qr-pass,
+.portal-qr-page .portal-qr-pass {
+  animation: carnival-qr-arrive .85s cubic-bezier(.2,.8,.2,1) both;
+}
+#student-qr-code canvas,
+#student-qr-code img {
+  animation: carnival-soft-pop .65s ease both;
+  filter: drop-shadow(0 5px 10px rgba(10,35,30,.16));
+}
+.carnival-ticket-pack {
+  animation: carnival-fade-rise .58s cubic-bezier(.2,.75,.25,1) both;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.carnival-ticket-pack:nth-child(2) { animation-delay: .1s; }
+.carnival-ticket-pack:nth-child(3) { animation-delay: .2s; }
+.carnival-ticket-pack:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 15px 28px rgba(0,0,0,.34), 0 0 20px rgba(239,199,112,.14);
+  filter: brightness(1.06);
+}
+.portal-bottom-nav .portal-nav-item:hover { transform: translateY(-3px); }
+.portal-bottom-nav .portal-nav-item.is-active { animation: carnival-soft-pop .38s ease both; }
+.portal-avatar-button:hover { transform: scale(1.07); }
+.portal-fairy-lights i { animation-duration: 2.8s; }
+@media (prefers-reduced-motion: reduce) {
+  .portal-shell *,
+  .portal-shell *::before,
+  .portal-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
