@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { useStudentPortalData, PortalFrame, QRPass } from "@/components/student-portal";
+import { useStudentPortalData, PortalFrame, CarnivalQRDashboard } from "@/components/student-portal";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/my-qr")({
@@ -14,5 +14,5 @@ export const Route = createFileRoute("/my-qr")({
 
 function MyQRPage() {
   const data = useStudentPortalData();
-  return <PortalFrame student={data.student} active="qr"><QRPass student={data.student} /></PortalFrame>;
+  return <PortalFrame student={data.student} active="qr"><CarnivalQRDashboard student={data.student} /></PortalFrame>;
 }
