@@ -1,23 +1,10 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
-  beforeLoad: () => {
-    throw redirect({ to: "/auth" });
+  beforeLoad: async () => {
+    const { data } = await supabase.auth.getSession();
+    throw redirect({ to: data.session ? "/home" : "/auth" });
   },
-  head: () => ({
-    meta: [
-      { title: "Christmas Carnival" },
-      {
-        name: "description",
-        content: "A festive welcome for the campus Christmas carnival.",
-      },
-      { property: "og:title", content: "Christmas Carnival" },
-      {
-        property: "og:description",
-        content: "A festive welcome for the campus Christmas carnival.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: [{ title: "Christmas Carnival" }] }),
 });
