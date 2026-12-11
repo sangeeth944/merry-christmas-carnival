@@ -11,11 +11,14 @@ type Student = {
   name: string;
   email?: string;
   batch?: string;
+  batch_year?: string;
+  short_id?: string;
+  avatar_url?: string | null;
   tickets: number;
   points: number;
 };
 
-export type LeaderboardStudent = { uid: string; name: string; points: number };
+export type LeaderboardStudent = { uid: string; name: string; points: number; batch_year?: string | null; avatar_url?: string | null };
 
 export function useStudentPortalData() {
   const [student, setStudent] = useState<Student | null>(null);
