@@ -185,7 +185,7 @@ create trigger assign_student_short_id_before_insert
 before insert on public.students for each row
 execute function public.assign_student_short_id();
 
-update public.students set short_id = upper(substr(encode(gen_random_bytes(5), 'hex'), 1, 6))
+update public.students set short_id = upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6))
 where short_id is null;
 
 update public.students set batch_year = batch where batch_year is null;
