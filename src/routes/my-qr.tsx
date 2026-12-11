@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useStudentPortalData, PortalFrame, CarnivalQRDashboard } from "@/components/student-portal";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,5 +15,13 @@ export const Route = createFileRoute("/my-qr")({
 
 function MyQRPage() {
   const data = useStudentPortalData();
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(decodeURIComponent(hash))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, []);
   return <PortalFrame student={data.student} active="qr"><CarnivalQRDashboard student={data.student} /></PortalFrame>;
 }

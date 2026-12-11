@@ -233,7 +233,7 @@ export function HomeDashboard({ student, leaderboard, rank, loading, error }: {
   const games = [{name:'Bucket Ball Toss',icon:'🪣',points:'Max 100 pts'},{name:'Bottle Flip Challenge',icon:'🍾',points:'Max 120 pts'},{name:'Ring the Reindeer',icon:'🦌',points:'Max 150 pts'},{name:'Snowball Dart',icon:'🎯',points:'Max 100 pts'}];
   return <><div className='portal-dashboard-head'><div className='portal-greeting portal-greeting-left'><div className='portal-eyebrow'><Sparkles size={13}/> STUDENT PORTAL</div><h1>Merry Christmas,<br/>{student?.name || 'Friend'}! 🎅</h1></div><div className='portal-score-chip'><small>CURRENT SCORE</small><b>{student?.points ?? 0} pts</b></div></div>
   {error && <div className='portal-error'>{error}</div>}
-  <section className='portal-wallet-card'><div className='portal-wallet-top'><span>♧ GAME TICKET WALLET</span><b>₹1/ticket</b></div><h2>{loading ? '—' : student?.tickets ?? 0} Game Tickets Left</h2><div className='portal-wallet-actions'><a className='portal-gold-button' href='/my-qr'><Ticket size={15}/> Buy Ticket</a><a className='portal-wallet-qr' href='/my-qr'><QrCode size={15}/> My Player QR</a></div><small>Max 10 tickets per purchase</small></section>
+  <section className='portal-wallet-card'><div className='portal-wallet-top'><span>♧ GAME TICKET WALLET</span><b>₹1/ticket</b></div><h2>{loading ? '—' : student?.tickets ?? 0} Game Tickets Left</h2><div className='portal-wallet-actions'><Link className='portal-gold-button' to='/my-qr' hash='ticket-pricing'><Ticket size={15}/> Buy Ticket</Link><Link className='portal-wallet-qr' to='/my-qr' hash='carnival-personal-qr'><QrCode size={15}/> My Player QR</Link></div><small>Max 10 tickets per purchase</small></section>
   <section className='portal-dashboard-board'><div className='portal-section-heading'><div><span className='portal-card-label'>LIVE CARNIVAL SCORES</span><h2>Scoreboard &amp; Leaderboard</h2></div><Trophy size={24}/></div><div className='portal-board-score'><span>YOUR SCORE / COINS</span><b>{student?.points ?? 0} <small>PTS</small></b><RankPill rank={rank}/></div><div className='portal-live-list'>{leaderboard.slice(0,6).map((entry,index)=><div className='portal-live-entry' key={entry.uid}><span className='portal-medal'>{index+1}</span>{entry.avatar_url ? <img className='portal-live-avatar' src={entry.avatar_url} alt=''/> : <span className='portal-live-avatar'>{entry.name.slice(0,1).toUpperCase()}</span>}<b>{entry.name} <small>({entry.batch_year || '—'})</small></b><strong>{entry.points} pts</strong></div>)}</div><a className='portal-text-link' href='/leaderboard'>View full leaderboard <ChevronRight size={15}/></a></section>
   <section className='portal-games-section'><div className='portal-section-heading'><div><span className='portal-card-label'>OUTDOOR STALLS</span><h2>Games</h2></div></div><div className='portal-games-grid'>{games.map((game,index)=><article className='portal-game-card' key={game.name} style={{animationDelay:(index*90)+'ms'}}><div className='portal-game-art'>{game.icon}</div><b>{game.name}</b><div><span>1 Ticket</span><small>{game.points}</small></div></article>)}</div></section>
   <div className='portal-footnote'><Snowflake size={13}/> A little magic, a little friendly competition. <Snowflake size={13}/></div></>;
@@ -242,7 +242,7 @@ export function QRPass({ student }: { student: Student | null }) {
   const [qrReady, setQrReady] = useState(false);
   const [qrError, setQrError] = useState("");
   useEffect(() => {
-    if (!student?.short_id) return;
+    if (!student?.uid) return;
     let cancelled = false;
     const render = () => {
       const target = document.getElementById("student-qr-code");
@@ -353,7 +353,7 @@ export function CarnivalQRDashboard({ student }: { student: Student | null }) {
       <p className="carnival-qr-instruction">YOUR UNIQUE CARNIVAL QR - SHOW AT STALLS TO PLAY!</p>
       {selectedPack && <p className="carnival-selected-pack">Selected pack: {selectedPack.tickets} {selectedPack.tickets === 1 ? "ticket" : "tickets"} · ₹{selectedPack.price} · {selectedPack.label}</p>}
     </section>
-    <section className="carnival-ticket-section" aria-labelledby="carnival-ticket-title">
+    <section id="ticket-pricing" className="carnival-ticket-section" aria-labelledby="carnival-ticket-title">
       <p className="portal-card-label">YOUR CURRENT BALANCE: {student?.tickets ?? 0} TICKETS</p>
       <h2 id="carnival-ticket-title">BUY CARNIVAL TICKETS - SPECIAL PACKS!</h2>
       <div className="carnival-ticket-packs">
