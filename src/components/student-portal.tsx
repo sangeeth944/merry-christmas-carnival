@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import {
-  Award, ChevronRight, CircleHelp, Home, LogOut, Menu, QrCode, Settings,
+  Award, ChevronRight, CircleHelp, Home, LogOut, Menu, QrCode, Menu,
   Snowflake, Sparkles, Ticket, Trophy, X, Zap,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -44,8 +44,8 @@ export function useStudentPortalData() {
       const uid = sessionData.session.user.id;
       const db = supabase as any;
       const [studentResult, boardResult, rankResult, countResult] = await Promise.all([
-        db.from("students").select("uid,name,email,batch,tickets,points").eq("uid", uid).maybeSingle(),
-        db.from("student_leaderboard").select("uid,name,points").order("points", { ascending: false }).order("name", { ascending: true }).limit(10),
+        db.from("students").select("uid,name,email,batch,batch_year,short_id,avatar_url,tickets,points").eq("uid", uid).maybeSingle(),
+        db.from("student_leaderboard").select("uid,name,points,batch_year,avatar_url").order("points", { ascending: false }).order("name", { ascending: true }).limit(10),
         db.rpc("get_student_rank", { p_student_uid: uid }),
         db.from("student_leaderboard").select("uid", { count: "exact", head: true }),
       ]);
@@ -258,7 +258,7 @@ export function QRPass({ student }: { student: Student | null }) {
       const qr = (window as any).QRCode;
       if (!target || !qr) return false;
       target.innerHTML = "";
-      new qr(target, { text: student.uid, width: 220, height: 220, colorDark: "#102b27", colorLight: "#fffdf5", correctLevel: qr.CorrectLevel.H });
+      new qr(target, { text: student.short_id || student.uid, width: 220, height: 220, colorDark: "#102b27", colorLight: "#fffdf5", correctLevel: qr.CorrectLevel.H });
       if (!cancelled) setQrReady(true);
       return true;
     };
@@ -290,7 +290,7 @@ export function QRPass({ student }: { student: Student | null }) {
         <h2>{student?.name || "Carnival Student"}</h2>
         <p className="portal-pass-batch">{student?.batch || "STUDENT"} · VERIFIED STUDENT</p>
         <div className="portal-pass-divider" />
-        <div className="portal-pass-id"><span>STUDENT ID</span><b>{student?.uid || "—"}</b></div>
+        <div className="portal-pass-id"><span>STUDENT ID</span><b>{student?.short_id || student?.uid || "—"}</b></div>
         <p className="portal-pass-note">Keep this code ready. Let the Christmas fun begin!</p>
       </article>
       <p className="portal-muted portal-qr-caption"><CircleHelp size={14} /> This QR code contains your unique student ID only.</p>
