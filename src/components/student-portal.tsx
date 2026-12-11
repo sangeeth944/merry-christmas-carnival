@@ -220,7 +220,7 @@ export function QRPass({ student }: { student: Student | null }) {
   const [qrReady, setQrReady] = useState(false);
   const [qrError, setQrError] = useState("");
   useEffect(() => {
-    if (!student?.uid) return;
+    if (!student?.short_id) return;
     let cancelled = false;
     const render = () => {
       const target = document.getElementById("student-qr-code");
@@ -257,11 +257,12 @@ export function QRPass({ student }: { student: Student | null }) {
         {!qrReady && !qrError && <p className="portal-muted">Creating your personal QR…</p>}
         {qrError && <p className="portal-error">{qrError}</p>}
         <h2>{student?.name || "Carnival Student"}</h2>
-        <p className="portal-pass-batch">{student?.batch || "STUDENT"} · VERIFIED STUDENT</p>
+        <p className="portal-pass-batch">{student?.batch_year || student?.batch || "STUDENT"} · VERIFIED STUDENT</p>
         <div className="portal-pass-divider" />
         <div className="portal-pass-id"><span>STUDENT ID</span><b>{student?.short_id || student?.uid || "—"}</b></div>
         <p className="portal-pass-note">Keep this code ready. Let the Christmas fun begin!</p>
       </article>
+      <div className="portal-qr-stats"><b>{student?.tickets ?? 0}<small>TICKETS LEFT</small></b><b>{student?.points ?? 0}<small>CURRENT POINTS</small></b></div>
       <p className="portal-muted portal-qr-caption"><CircleHelp size={14} /> This QR code contains your unique student ID only.</p>
     </section>
   );
@@ -282,8 +283,8 @@ export function LiveLeaderboard({ leaderboard, student, rank, totalStudents, loa
           const isMe = entry.uid === student?.uid;
           return <div className={isMe ? "portal-leader-row is-me" : "portal-leader-row"} key={entry.uid}>
             <span className={`portal-rank-number rank-${index + 1}`}>{index + 1}</span>
-            <div className="portal-leader-avatar">{entry.name.slice(0, 1).toUpperCase()}</div>
-            <div className="portal-leader-name"><b>{entry.name}{isMe && <em>YOU</em>}</b><small>{index === 0 ? "Christmas Champion" : index === 1 ? "Santa's Silver Star" : index === 2 ? "Winter All-Star" : "Carnival contestant"}</small></div>
+            {entry.avatar_url ? <img className="portal-leader-avatar" src={entry.avatar_url} alt=""/> : <div className="portal-leader-avatar">{entry.name.slice(0, 1).toUpperCase()}</div>}
+            <div className="portal-leader-name"><b>{entry.name} ({entry.batch_year || "—"}){isMe && <em>YOU</em>}</b><small>{index === 0 ? "Christmas Champion" : index === 1 ? "Santa's Silver Star" : index === 2 ? "Winter All-Star" : "Carnival contestant"}</small></div>
             <strong className="portal-leader-points">{entry.points}<small>PTS</small></strong>
           </div>;
         })}
