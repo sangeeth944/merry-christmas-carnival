@@ -25,13 +25,24 @@ export const Route = createFileRoute("/home")({
 
 function HomePage() {
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_OUT") {
-        window.location.assign("/auth");
+    let active = true;
+
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (active && (error || !data.session)) {
+        window.location.replace("/auth");
       }
     });
 
-    return () => data.subscription.unsubscribe();
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || !session) {
+        window.location.replace("/auth");
+      }
+    });
+
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
   }, []);
 
   // Intentionally blank: the ticket, points, and QR dashboard will be added later.
