@@ -1688,3 +1688,83 @@ input {
   .carnival-gift-section { padding: 20px 12px; }
   .carnival-shelf-row { min-height: 78px; }
 }
+
+
+/* My QR page: balanced medium-scale layout for a cleaner, more professional feel. */
+.carnival-reference-hero {
+  gap: 10px;
+  padding: 16px 12px 22px;
+}
+.carnival-hero-tree {
+  width: clamp(118px, 22vw, 178px);
+  max-height: 190px;
+}
+.carnival-student-welcome h1 {
+  font-size: clamp(24px, 4.2vw, 34px) !important;
+  line-height: 1.15;
+}
+.carnival-student-welcome p {
+  margin-top: 8px;
+  font-size: clamp(13px, 2vw, 16px);
+}
+.carnival-gift-section {
+  margin: 10px 0 18px;
+  padding: clamp(17px, 2.6vw, 24px) clamp(13px, 2.4vw, 20px);
+}
+.carnival-gift-heading {
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.carnival-gift-heading h2 {
+  font-size: clamp(15px, 2.7vw, 20px);
+}
+.carnival-gift-shelf {
+  gap: 6px;
+  padding: 12px 10px 15px;
+  border-width: 5px;
+  border-bottom-width: 10px;
+}
+.carnival-shelf-row {
+  min-height: clamp(64px, 8vw, 82px);
+  gap: 6px;
+  padding: 7px 5px;
+  border-bottom-width: 7px;
+}
+.carnival-shelf-row span {
+  font-size: clamp(28px, 5.5vw, 42px);
+}
+.carnival-gift-presents {
+  margin-top: 12px;
+  font-size: clamp(31px, 5.5vw, 44px);
+}
+.carnival-gift-caption {
+  margin-top: 12px;
+  font-size: clamp(9px, 1.4vw, 10px);
+}
+.carnival-qr-section,
+.carnival-ticket-section {
+  margin: 12px 0 18px;
+  padding: clamp(16px, 2.5vw, 22px) clamp(12px, 2vw, 18px);
+}
+.carnival-qr-section .portal-qr-pass {
+  max-width: 340px;
+  padding: 20px 22px;
+}
+.carnival-qr-section .portal-qr-white {
+  width: 216px;
+  height: 216px;
+  margin: 17px auto 14px;
+}
+.carnival-qr-instruction {
+  margin-top: 12px;
+  font-size: clamp(11px, 2.2vw, 14px);
+}
+@media (max-width: 480px) {
+  .carnival-reference-hero { padding: 12px 10px 18px; }
+  .carnival-hero-tree { width: clamp(112px, 34vw, 148px); max-height: 158px; }
+  .carnival-gift-section { padding: 16px 10px; }
+  .carnival-shelf-row { min-height: 60px; }
+  .carnival-shelf-row span { font-size: clamp(26px, 8vw, 34px); }
+  .carnival-qr-section .portal-qr-pass { padding: 17px 16px; }
+  .carnival-qr-section .portal-qr-white { width: 198px; height: 198px; }
+}
