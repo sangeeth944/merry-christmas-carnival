@@ -80,3 +80,15 @@ After the existing schema has been applied, run `docs/game-admin-match-workflow.
 The Game Admin portal saves its current screen, individual player, team rosters, ticket amount, points amount, and winner in this browser's `localStorage`. It resumes after a refresh or device sleep on the same browser/device. The saved state is local to that device; it is not shared between volunteers or browsers.
 
 After deploying the frontend and applying the SQL migration, test with disposable student accounts: individual entry deduction and award, group entry deduction with a player who has insufficient tickets, duplicate-player prevention, team winner award, and refresh recovery during each active screen. Confirm Realtime subscriptions update student balances.
+
+
+## 9. Persistent sign-in sessions
+
+After the base admin schema is installed, run `docs/admin-persistent-sessions.sql` in Supabase SQL Editor.
+
+- Student Supabase Auth sessions are already configured with persistent browser storage and automatic token refresh. The student sign-in page redirects authenticated students to `/home`, and successful sign-in replaces the login history entry.
+- Admin tokens and profiles are now stored in browser `localStorage`, not `sessionStorage`. The admin sign-in route redirects an existing session to `/admin/dashboard`.
+- Opening the admin dashboard validates the token with `admin_refresh_session` and extends its expiry by 30 days. The migration sets a 30-day expiry for new sessions and extends currently active sessions.
+- Explicit Sign Out revokes the admin session and clears the saved browser credentials. Student Sign Out clears the Supabase Auth session.
+
+Admin sessions are persistent across refreshes, browser back navigation, and closing/reopening the same browser on the same device, subject to the 30-day idle expiry. Browser storage is device/browser-specific; a different browser or cleared site data requires signing in again. For shared/public devices, always use Sign Out.
