@@ -149,8 +149,11 @@ export function PortalFrame({ children, student, active = "home" }: {
   const avatar = student?.avatar_url || "";
 
   async function signOut() {
-    await supabase.auth.signOut();
-    window.location.replace("/auth");
+    try {
+      await supabase.auth.signOut();
+    } finally {
+      window.location.replace("/auth");
+    }
   }
 
   return (
