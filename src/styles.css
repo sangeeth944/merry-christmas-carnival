@@ -1598,3 +1598,93 @@ input {
 .admin-selector-title{margin:20px 0 8px;color:#ffe4a6;font-size:16px}
 .admin-order-summary>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 11px Arial,sans-serif}
 @media(max-width:640px){.admin-mode-grid{grid-template-columns:1fr}.admin-pack-grid{grid-template-columns:1fr}.admin-pack-card{grid-template-columns:1fr auto;justify-items:start;text-align:left}.admin-pack-card>span{grid-column:1/-1}.admin-pack-card>small{grid-column:1}.admin-selected-student{align-items:flex-start;flex-direction:column}.admin-ticket-balance{width:100%;justify-content:center}}
+
+
+/* My QR hero: larger welcome and an elegant, background-free evergreen tree. */
+.carnival-reference-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  padding: clamp(22px, 4vw, 38px) 12px clamp(28px, 4vw, 42px);
+}
+.carnival-reference-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  animation: carnival-soft-pop .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.carnival-hero-tree {
+  display: block;
+  width: clamp(150px, 30vw, 230px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.28));
+}
+.carnival-student-welcome {
+  width: 100%;
+  text-align: center;
+}
+.carnival-student-welcome h1 {
+  margin: 0;
+  color: #fff5dc;
+  font: 900 clamp(27px, 5.3vw, 42px)/1.12 Arial, sans-serif !important;
+  letter-spacing: .025em;
+  text-shadow: 0 3px 12px rgba(0,0,0,.7), 0 0 22px rgba(232,199,121,.2);
+}
+.carnival-student-welcome p {
+  margin: 12px 0 0;
+  color: #f7e7bd;
+  font: 700 clamp(15px, 2.8vw, 19px)/1.4 Arial, sans-serif;
+}
+.carnival-gift-section {
+  margin-top: 10px;
+  padding: clamp(22px, 4vw, 34px) clamp(16px, 3vw, 26px);
+}
+.carnival-gift-heading {
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.carnival-gift-heading h2 {
+  font-size: clamp(17px, 3.6vw, 25px);
+  line-height: 1.25;
+}
+.carnival-gift-shelf {
+  gap: 8px;
+  padding: 16px 13px 20px;
+  border-width: 6px;
+  border-bottom-width: 13px;
+}
+.carnival-shelf-row {
+  min-height: clamp(82px, 12vw, 112px);
+  gap: 8px;
+  padding: 10px 6px;
+  border-bottom-width: 9px;
+}
+.carnival-shelf-row span {
+  font-size: clamp(34px, 8vw, 56px);
+}
+.carnival-gift-presents {
+  margin-top: 18px;
+  font-size: clamp(38px, 8vw, 58px);
+}
+.carnival-gift-caption {
+  margin-top: 17px;
+  font-size: clamp(10px, 1.8vw, 12px);
+}
+@media (max-width: 480px) {
+  .carnival-reference-hero { padding-top: 18px; }
+  .carnival-hero-tree { width: clamp(142px, 42vw, 184px); }
+  .carnival-gift-section { padding: 20px 12px; }
+  .carnival-shelf-row { min-height: 78px; }
+}
