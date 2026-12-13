@@ -32,18 +32,31 @@ function AdminDashboard() {
   const scannerRef = useRef<any>(null);
 
   useEffect(() => {
-    const t=sessionStorage.getItem("carnival_admin_token");
-    const p=sessionStorage.getItem("carnival_admin_profile");
-    if(!t || !p){ window.location.replace("/admin"); return; }
-    try { setToken(t); setAdmin(JSON.parse(p)); } catch { window.location.replace("/admin"); }
-    return () => { void scannerRef.current?.stop().catch(()=>{}); };
+    let active = true;
+    const t=localStorage.getItem("carnival_admin_token");
+    if(!t){ window.location.replace("/admin"); return; }
+    void (async () => {
+      const {data,error}=await (supabase as any).rpc("admin_refresh_session",{p_token:t});
+      if(!active) return;
+      if(error || !data?.ok){
+        localStorage.removeItem("carnival_admin_token");
+        localStorage.removeItem("carnival_admin_profile");
+        window.location.replace("/admin");
+        return;
+      }
+      const profile={name:data.name,role:data.role,game_name:data.game_name};
+      localStorage.setItem("carnival_admin_profile",JSON.stringify(profile));
+      setToken(t);
+      setAdmin(profile);
+    })();
+    return () => { active=false; void scannerRef.current?.stop().catch(()=>{}); };
   }, []);
 
   async function logout() {
     if(token) await (supabase as any).rpc("admin_logout",{p_token:token});
-    sessionStorage.removeItem("carnival_admin_token");
-    sessionStorage.removeItem("carnival_admin_profile");
-    window.location.assign("/admin");
+    localStorage.removeItem("carnival_admin_token");
+    localStorage.removeItem("carnival_admin_profile");
+    window.location.replace("/admin");
   }
 
   async function lookup(value:string) {
