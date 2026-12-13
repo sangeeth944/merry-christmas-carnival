@@ -57,3 +57,18 @@ revoke all on function public.admin_start_group_game(uuid,uuid[],uuid[],integer)
 revoke all on function public.admin_award_game_points(uuid,uuid[],integer,text,uuid[],uuid[],text) from public;
 grant execute on function public.admin_start_group_game(uuid,uuid[],uuid[],integer) to anon,authenticated;
 grant execute on function public.admin_award_game_points(uuid,uuid[],integer,text,uuid[],uuid[],text) to anon,authenticated;
+
+
+create or replace function public.admin_start_individual_game(p_token uuid,p_uid uuid,p_tickets integer default 1)
+returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+declare v_admin uuid; v_role text; v_student public.students%rowtype;
+begin
+ select a.id,a.role into v_admin,v_role from public.admin_sessions s join public.admins a on a.id=s.admin_id where s.token=p_token and s.expires_at>now();
+ if v_admin is null or v_role<>'game_admin' then raise exception 'Valid game-admin session required.'; end if;
+ if p_tickets is null or p_tickets<1 or p_tickets>100 then raise exception 'Ticket deduction must be 1–100.'; end if;
+ update public.students set tickets=coalesce(tickets,0)-p_tickets where uid=p_uid and coalesce(tickets,0)>=p_tickets returning * into v_student;
+ if not found then raise exception 'Student not found or has insufficient tickets.'; end if;
+ return jsonb_build_object('uid',v_student.uid,'name',v_student.name,'tickets',v_student.tickets,'points',v_student.points);
+end $$;
+revoke all on function public.admin_start_individual_game(uuid,uuid,integer) from public;
+grant execute on function public.admin_start_individual_game(uuid,uuid,integer) to anon,authenticated;
