@@ -53,10 +53,13 @@ function AdminDashboard() {
   }, []);
 
   async function logout() {
-    if(token) await (supabase as any).rpc("admin_logout",{p_token:token});
-    localStorage.removeItem("carnival_admin_token");
-    localStorage.removeItem("carnival_admin_profile");
-    window.location.replace("/admin");
+    try {
+      if(token) await (supabase as any).rpc("admin_logout",{p_token:token});
+    } finally {
+      localStorage.removeItem("carnival_admin_token");
+      localStorage.removeItem("carnival_admin_profile");
+      window.location.replace("/admin");
+    }
   }
 
   async function lookup(value:string) {
