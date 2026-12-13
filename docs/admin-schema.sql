@@ -99,18 +99,10 @@ begin
     end if;
     update public.students set points=points+p_points_delta where uid=p_uid returning * into updated;
   elsif admin_role='super_admin' then
-    if p_points_delta is not null and p_points_set is not null then
-      raise exception 'Choose either set points or add points, not both.';
+    if coalesce(p_ticket_delta,0) <> 0 or p_points_set is not null or p_points_delta is not null then
+      raise exception 'Super admins can only grant tickets through the audited ticket workflow. Points cannot be modified.';
     end if;
-    if p_points_set is not null and p_points_set < 0 then raise exception 'Points cannot be negative.'; end if;
-    update public.students
-    set tickets=tickets+coalesce(p_ticket_delta,0),
-        points=case when p_points_set is not null then p_points_set
-                    when p_points_delta is not null then points+p_points_delta
-                    else points end
-    where uid=p_uid and tickets+coalesce(p_ticket_delta,0)>=0
-    returning * into updated;
-    if not found then raise exception 'Ticket balance cannot become negative.'; end if;
+    select * into updated from public.students where uid=p_uid;
   else
     raise exception 'Unknown admin role.';
   end if;
