@@ -36,7 +36,7 @@ function AdminLogin() {
     <div className="admin-snow admin-snow-one">❄ ✦ ❄</div><div className="admin-snow admin-snow-two">✧ ❄ ✧</div>
     <div className="admin-lights"><i/><i/><i/><i/><i/><i/><i/></div>
     <section className="admin-login-card">
-      <div className="admin-brand-mark"><span>🎄</span><span>✦</span><span>🎅</span></div>
+      <div className="admin-brand-mark"><img src="/santa-carnival-logo.webp" alt="Merry Christmas Carnival Santa logo"/></div>
       <p className="admin-kicker"><Snowflake size={13}/> NORTH POLE CONTROL ROOM</p>
       <h1>Merry Christmas</h1>
       <h2>Let the Fun Begin!</h2>
