@@ -48,7 +48,7 @@ The QR scanner reads the immutable student `uid` encoded in the student's QR pas
 
 ## 5. Permissions enforced by the database
 
-- `super_admin`: may add/deduct tickets (balance cannot become negative), add points, or set a points total.
+- `super_admin`: may grant tickets only through the audited `admin_grant_tickets` workflow. The legacy student-change RPC rejects all ticket deltas and every points mutation for this role.
 - `game_admin`: may only add points, between 1 and 100 in each call. The RPC rejects ticket changes and attempts to set the total, even if a user manually calls the API.
 - Student details are returned only for the single requested identifier. Admin clients cannot directly select the entire `students` table through these admin functions.
 
@@ -63,8 +63,8 @@ Camera scanning requires HTTPS (or localhost), browser camera permission, and a 
 1. Run `docs/admin-schema.sql`.
 2. Insert one Super Admin and one Game Admin using the examples above.
 3. Sign in at `/admin` with each account.
-4. Confirm the Game Admin sees only point-award controls.
+4. Confirm the Super Admin sees only ticket-management controls, while Game Admins see only point-award controls.
 5. Try `admin_apply_student_changes` as Game Admin with a ticket delta or 101 points; Supabase should reject it.
-6. Award points and confirm the student's dashboard refreshes.
+6. Run `docs/admin-ticket-workflow.sql` after the base schema. Test flag rewards with the default 5 tickets per flag and with a documented manual override. Confirm the student's ticket balance updates through Supabase Realtime.
 
 No live Supabase test or production build has been run from this GitHub connection yet.
