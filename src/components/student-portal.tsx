@@ -331,7 +331,25 @@ export function CarnivalQRDashboard({ student }: { student: Student | null }) {
   }
   return <>
     <section className="carnival-reference-hero">
-      <div className="carnival-reference-brand" aria-label="Christmas Carnival">🎄</div>
+      <div className="carnival-reference-brand" aria-label="Christmas tree decoration">
+        <svg className="carnival-hero-tree" viewBox="0 0 220 300" role="img" aria-label="Decorated Christmas tree" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#2d9a61"/><stop offset=".55" stopColor="#12613e"/><stop offset="1" stopColor="#073b2b"/></linearGradient>
+            <linearGradient id="treeGold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff0a6"/><stop offset="1" stopColor="#c88b2e"/></linearGradient>
+            <filter id="treeGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M110 8 119 29 141 25 133 46 153 57 133 68 173 111 145 111 190 161 158 161 204 211 16 211 62 161 30 161 75 111 47 111 87 68 67 57 87 46 79 25 101 29Z" fill="url(#treeGreen)" stroke="#8bce8b" strokeWidth="2.5" strokeLinejoin="round"/>
+          <path d="M110 18 111 204" stroke="#a5d69a" strokeOpacity=".2" strokeWidth="3"/>
+          <path d="M84 84 Q110 105 139 88 T164 129 Q130 148 75 137 T51 174 Q111 197 168 177" fill="none" stroke="#e8c46c" strokeWidth="3.5" strokeLinecap="round"/>
+          <path d="M110 8 116 22 131 23 120 33 124 48 110 39 96 48 100 33 89 23 104 22Z" fill="url(#treeGold)" stroke="#fff0b2" strokeWidth="1.5" filter="url(#treeGlow)"/>
+          <g stroke="#f7dfa0" strokeWidth="1.5"><path d="M78 94v8M148 110v8M67 151v8M157 161v8M108 124v8M119 177v8"/></g>
+          <g fill="url(#treeGold)" stroke="#fff0b2" strokeWidth="1.5" filter="url(#treeGlow)"><circle cx="78" cy="105" r="6"/><circle cx="148" cy="121" r="6"/><circle cx="67" cy="162" r="6"/><circle cx="157" cy="172" r="6"/><circle cx="108" cy="135" r="6"/><circle cx="119" cy="188" r="6"/></g>
+          <g fill="#d94d4d" stroke="#ffb0a3" strokeWidth="1.5"><circle cx="111" cy="76" r="5"/><circle cx="91" cy="151" r="6"/><circle cx="137" cy="145" r="5"/><circle cx="95" cy="190" r="5"/></g>
+          <path d="M94 211h32v37H94z" rx="4" fill="#8b542e" stroke="#d6a36b" strokeWidth="2"/>
+          <path d="M78 248h64" stroke="#e8c779" strokeWidth="3" strokeLinecap="round"/>
+          <ellipse cx="110" cy="264" rx="66" ry="8" fill="#f4d98b" opacity=".12"/>
+        </svg>
+      </div>
       <div className="carnival-student-welcome">
         <h1>WELCOME, {student?.name || "STUDENT"} <span>🎅</span></h1>
         <p>Current Score: <strong>{student?.points ?? 0} pts</strong></p>
