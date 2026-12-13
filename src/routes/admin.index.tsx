@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { KeyRound, ShieldCheck, Snowflake } from "lucide-react";
@@ -14,6 +14,12 @@ function AdminLogin() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
+  useEffect(() => {
+    const token = localStorage.getItem("carnival_admin_token");
+    const profile = localStorage.getItem("carnival_admin_profile");
+    if (token && profile) window.location.replace("/admin/dashboard");
+  }, []);
+
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setMessage("");
@@ -25,11 +31,11 @@ function AdminLogin() {
       setMessage(data?.message || error?.message || "Unable to sign in.");
       return;
     }
-    sessionStorage.setItem("carnival_admin_token", data.token);
-    sessionStorage.setItem("carnival_admin_profile", JSON.stringify({
+    localStorage.setItem("carnival_admin_token", data.token);
+    localStorage.setItem("carnival_admin_profile", JSON.stringify({
       name: data.name, role: data.role, game_name: data.game_name,
     }));
-    window.location.assign("/admin/dashboard");
+    window.location.replace("/admin/dashboard");
   }
 
   return <main className="admin-workshop">
