@@ -1559,3 +1559,42 @@ input {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Super-admin ticket workflow cards and shared Santa branding. */
+.admin-brand-mark img{display:block;width:116px;height:116px;max-width:42vw;object-fit:contain;border:2px solid #e7c77a;border-radius:18px;background:#180c16;box-shadow:0 8px 24px #0008,0 0 0 4px #e7c77a22}
+.admin-workflow-card{width:min(100%,760px);margin:22px auto;padding:clamp(20px,4vw,32px);border:1px solid #e7c77a77;border-radius:18px;background:linear-gradient(145deg,#ffffff15,#ffffff08);box-shadow:0 18px 48px #08040a66;backdrop-filter:blur(12px);animation:admin-enter .4s both}
+.admin-workflow-card h2{margin:6px 0 8px;color:#fff1d7;font-size:clamp(25px,5vw,34px)}
+.admin-workflow-student{margin:0 0 24px;color:#e3cbb9;font:12px/1.6 Arial,sans-serif}
+.admin-field-label{display:block;margin:18px 0 8px;color:#f0d28d;font:800 10px Arial,sans-serif;letter-spacing:.13em}
+.admin-quantity-row{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;max-width:360px;margin:10px auto 18px}
+.admin-quantity-row button{display:grid;place-items:center;min-height:48px;border:1px solid #e7c77a88;border-radius:10px;background:linear-gradient(145deg,#7b2532,#451624);color:#ffe5a4;cursor:pointer}
+.admin-quantity-row input,.admin-wide-input{width:100%;min-width:0;padding:13px;border:1px solid #e7c77a66;border-radius:9px;background:#1d101b;color:#fff4df;text-align:center;font:700 18px Arial,sans-serif}
+.admin-wide-input{text-align:left;font-size:14px}
+.admin-calculation,.admin-order-summary{display:grid;gap:8px;margin:18px 0;padding:15px;border:1px solid #e7c77a66;border-radius:12px;background:linear-gradient(120deg,#18472eaa,#163321aa);color:#f7e7c0}
+.admin-calculation{grid-template-columns:1fr auto;align-items:center}
+.admin-calculation b,.admin-order-summary b{color:#ffe18a;font-size:20px}
+.admin-muted{margin:8px 0;color:#d4bdb0;font:11px/1.5 Arial,sans-serif}
+.admin-save-button{width:100%;margin-top:18px}
+.admin-back-button{display:flex;align-items:center;gap:8px;width:max-content;margin:18px auto;padding:10px 14px;border:1px solid #e7c77a66;border-radius:9px;background:#ffffff10;color:#ffe8b3;font:700 11px Arial,sans-serif;cursor:pointer}
+.admin-selected-student{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(100%,1040px);margin:20px auto;padding:20px;border:1px solid #e7c77a66;border-radius:15px;background:linear-gradient(145deg,#ffffff16,#ffffff08)}
+.admin-ticket-balance{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #e7c77a66;border-radius:12px;background:#163c2a;color:#f6d98f}
+.admin-ticket-balance small{display:block;color:#d5e8d5;font:800 8px Arial,sans-serif;letter-spacing:.1em}
+.admin-ticket-balance b{display:block;color:#fff2c8;font-size:28px}
+.admin-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(100%,1040px);margin:18px auto}
+.admin-mode-card{display:grid;justify-items:start;gap:8px;min-height:190px;padding:22px;border:1px solid #e7c77a88;border-radius:16px;text-align:left;color:#fff2d8;cursor:pointer;box-shadow:0 12px 30px #0005;transition:transform .2s,filter .2s}
+.admin-mode-card:hover{transform:translateY(-4px);filter:brightness(1.1)}
+.admin-mode-flags{background:linear-gradient(145deg,#24613c,#153b2a)}
+.admin-mode-buy{background:linear-gradient(145deg,#8b2639,#4d1729)}
+.admin-mode-icon{display:grid;place-items:center;width:52px;height:52px;border:1px solid #f4d98c88;border-radius:14px;background:#f4d98c22;color:#ffe5a1}
+.admin-mode-card b{font-size:13px;color:#f7d98b}.admin-mode-card strong{font-size:23px}.admin-mode-card small{color:#e8d7c3;font:11px Arial,sans-serif}.admin-mode-cta{margin-top:8px;color:#ffe19a;font:800 11px Arial,sans-serif}
+.admin-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.admin-pack-card{display:grid;align-content:space-between;justify-items:center;gap:10px;min-width:0;padding:15px 10px;border:2px solid #78c978;border-radius:13px;background:linear-gradient(145deg,#2e9b4b,#12542f);color:#fff;cursor:pointer;box-shadow:0 8px 18px #0005,inset 0 1px #ffffff55;transition:transform .2s,filter .2s,border-color .2s}
+.admin-pack-card:hover,.admin-pack-card.selected{transform:translateY(-3px);filter:brightness(1.12);border-color:#f4d477}
+.admin-pack-card>span{padding:5px 8px;border-radius:30px;background:#f0d27d;color:#3d2514;font:900 9px Arial,sans-serif}
+.admin-pack-card>b{font:900 clamp(17px,3vw,23px) Arial,sans-serif;text-align:center}
+.admin-pack-card>strong{color:#ffe18a;font:900 clamp(23px,4vw,30px) Arial,sans-serif}
+.admin-pack-card>small{color:#e4f4dc;font:800 9px Arial,sans-serif;text-align:center}
+.admin-selector-title{margin:20px 0 8px;color:#ffe4a6;font-size:16px}
+.admin-order-summary>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 11px Arial,sans-serif}
+@media(max-width:640px){.admin-mode-grid{grid-template-columns:1fr}.admin-pack-grid{grid-template-columns:1fr}.admin-pack-card{grid-template-columns:1fr auto;justify-items:start;text-align:left}.admin-pack-card>span{grid-column:1/-1}.admin-pack-card>small{grid-column:1}.admin-selected-student{align-items:flex-start;flex-direction:column}.admin-ticket-balance{width:100%;justify-content:center}}
