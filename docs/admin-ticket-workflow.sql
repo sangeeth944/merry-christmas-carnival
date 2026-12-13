@@ -43,9 +43,11 @@ begin
   if p_tickets is null or p_tickets < 1 or p_tickets > 100000 then raise exception 'Ticket grant must be between 1 and 100000.'; end if;
   if p_transaction_type not in ('flag_reward','gpay_purchase') then raise exception 'Invalid ticket transaction type.'; end if;
   if coalesce(p_amount_inr,0) < 0 then raise exception 'Amount cannot be negative.'; end if;
-  if p_transaction_type = 'flag_reward' and (p_flags_collected is null or p_flags_collected < 1 or p_tickets <> p_flags_collected * 5) then
-    raise exception 'Flag rewards must grant exactly 5 tickets per flag.';
+  if p_transaction_type = 'flag_reward' and (p_flags_collected is null or p_flags_collected < 1) then
+    raise exception 'Enter a valid number of flags collected.';
   end if;
+  -- The UI defaults to 5 tickets per flag; an authorized super admin may
+  -- override the final grant amount when an exception needs to be recorded.
   if p_transaction_type = 'gpay_purchase' and coalesce(p_amount_inr,0) <= 0 then
     raise exception 'A GPay purchase must have a positive amount.';
   end if;
