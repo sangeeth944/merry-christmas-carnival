@@ -93,17 +93,44 @@ function AdminDashboard() {
   }
 
   async function grantTickets(type:"flag_reward"|"gpay_purchase", tickets:number, amount:number, flagsCollected:number|null) {
-    if(!student || !admin || admin.role!=="super_admin") return;
-    if(!Number.isInteger(tickets) || tickets < 1) { setNotice("Enter a valid ticket amount."); return; }
-    setBusy(true); setNotice("");
-    const {data,error}=await (supabase as any).rpc("admin_grant_tickets",{
-      p_token:token,p_uid:student.uid,p_tickets:tickets,p_transaction_type:type,
-      p_amount_inr:amount,p_flags_collected:flagsCollected,
-    });
-    setBusy(false);
-    if(error){setNotice(error.message);return;}
-    setStudent(data as Student);
-    backToScan(type==="flag_reward" ? `Success! ${tickets} tickets granted for ${flagsCollected} flags.` : `Success! ${tickets} tickets granted. Collect ₹${amount} via GPay.`);
+    if(!student || !admin) { setNotice("Select a student before granting tickets."); return; }
+    if(admin.role!=="super_admin") { setNotice("Only super admins can grant tickets."); return; }
+    if(busy) return;
+    if(!Number.isInteger(tickets) || tickets < 1 || tickets > 100000) { setNotice("Enter a valid ticket amount (1–100000)."); return; }
+    if(type==="gpay_purchase" && (!Number.isFinite(amount) || amount <= 0)) { setNotice("Enter a valid GPay amount."); return; }
+    if(type==="flag_reward" && (!Number.isInteger(flagsCollected) || (flagsCollected ?? 0) < 1)) { setNotice("Enter a valid number of flags collected."); return; }
+
+    setBusy(true);
+    setNotice("");
+    try {
+      const {data,error}=await (supabase as any).rpc("admin_grant_tickets",{
+        p_token:token,
+        p_uid:student.uid,
+        p_tickets:tickets,
+        p_transaction_type:type,
+        p_amount_inr:amount,
+        p_flags_collected:flagsCollected,
+      });
+      if(error) {
+        const message = error.message || "Supabase rejected the ticket grant.";
+        setNotice(message.includes("admin_grant_tickets")
+          ? "Ticket grant database function is missing. Run docs/admin-schema.sql and docs/admin-ticket-workflow.sql in Supabase SQL Editor."
+          : message);
+        return;
+      }
+      if(!data || !data.uid) {
+        setNotice("Supabase returned no updated student record. No success was reported; check the ticket_transactions table.");
+        return;
+      }
+      const success = type==="flag_reward"
+        ? `Success! ${tickets} tickets granted for ${flagsCollected} flags.`
+        : `Success! ${tickets} tickets granted. Collect ₹${amount} via GPay.`;
+      backToScan(success);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Ticket grant failed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const flagCalculated = flags * 5;
