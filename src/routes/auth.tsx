@@ -208,7 +208,7 @@ function AuthPage() {
 
         if (error) throw error;
         if (data.session) {
-          window.location.assign("/home");
+          window.location.replace("/home");
           return;
         }
 
@@ -219,7 +219,7 @@ function AuthPage() {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       if (!data.session) throw new Error("Sign in did not create a session. Please try again.");
-      window.location.assign("/home");
+      window.location.replace("/home");
     } catch (error) {
       const message = error instanceof Error ? error.message : "Something went wrong. Please try again.";
       setNotice(message);
