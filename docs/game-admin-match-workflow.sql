@@ -23,7 +23,7 @@ begin
   if v_admin is null or v_role<>'game_admin' then raise exception 'Valid game-admin session required.'; end if;
   if coalesce(array_length(p_team_a,1),0)<1 or coalesce(array_length(p_team_b,1),0)<1 then raise exception 'Both teams need at least one player.'; end if;
   if p_tickets_per_player is null or p_tickets_per_player<1 or p_tickets_per_player>100 then raise exception 'Ticket deduction must be 1–100.'; end if;
-  if (select count(distinct x) from unnest(p_team_a||p_team_b) x) <> cardinality(p_team_a)+cardinality(p_team_b) then raise exception 'A player appears more than once or on both teams.'; end if;
+  if (select count(distinct uid) from unnest(p_team_a||p_team_b) as u(uid)) <> cardinality(p_team_a)+cardinality(p_team_b) then raise exception 'A player appears more than once or on both teams.'; end if;
   select coalesce(jsonb_agg(jsonb_build_object('uid',s.uid,'name',s.name,'tickets',s.tickets)), '[]'::jsonb)
   into v_shortages from public.students s where s.uid=any(p_team_a||p_team_b) and coalesce(s.tickets,0)<p_tickets_per_player;
   if jsonb_array_length(v_shortages)>0 then return jsonb_build_object('ok',false,'insufficient',v_shortages); end if;
