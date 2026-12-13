@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Camera, Search, LogOut, ShieldCheck, Ticket, UserRound, ScanLine, Plus, Minus, Snowflake, Flag, ShoppingBag, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { GameAdminPortal } from "@/components/game-admin-portal";
 
 declare global { interface Window { Html5Qrcode?: any } }
 type Student = { uid:string; short_id?:string; name:string; email:string; batch:string; tickets:number; points:number };
@@ -218,15 +219,7 @@ function AdminDashboard() {
           </>}
         </section>
       </>}
-    </> : <>
-      <section className="admin-welcome"><div><p className="admin-kicker"><Snowflake size={13}/> GAME STALL OPERATIONS</p><h2>Find a student</h2><p>Scan their QR or enter their registered ID to award game points.</p></div><div className="admin-role-chip"><ShieldCheck size={17}/> POINTS ONLY</div></section>
-      <section className="admin-tools-grid">
-        <article className="admin-tool-card"><div className="admin-tool-icon"><Camera/></div><h3>Scan Student QR Code</h3><button className="admin-primary-button" onClick={scannerOpen?stopScanner:startScanner}><ScanLine size={17}/>{scannerOpen?"Stop Scanner":"Open Camera Scanner"}</button>{scannerOpen&&<div className="admin-scanner-wrap"><div id="admin-qr-reader"/><p>{scannerMessage}</p></div>}</article>
-        <article className="admin-tool-card"><div className="admin-tool-icon"><Search/></div><h3>Manual Student Lookup</h3><form className="admin-lookup-form" onSubmit={e=>{e.preventDefault();void lookup(identifier);}}><input value={identifier} onChange={e=>setIdentifier(e.target.value)} placeholder="UID / Student ID / email"/><button className="admin-primary-button" disabled={busy||!identifier.trim()}>Find Student</button></form></article>
-      </section>
-      {notice&&<p className="admin-notice">{notice}</p>}
-      {student&&<section className="admin-student-card"><div className="admin-student-heading"><div className="admin-student-avatar"><UserRound/></div><div><span>STUDENT RECORD</span><h2>{student.name}</h2><p>{student.batch} · {student.short_id||"No short ID"}</p></div></div><div className="admin-stats"><div><Ticket/><span>TICKETS LEFT</span><b>{student.tickets}</b></div><div><span>CURRENT POINTS</span><b>{student.points}</b></div></div><form onSubmit={gameAdminAward}><label className="admin-field-label">POINTS TO AWARD (1–100)</label><input className="admin-wide-input" type="number" min="1" max="100" value={gamePoints} onChange={e=>setGamePoints(e.target.value)}/><button className="admin-save-button" disabled={busy}>{busy?"Saving…":"Award Points"}</button></form></section>}
-    </>}
+    </> : <GameAdminPortal token={token} adminName={admin.name} gameName={admin.game_name} onLogout={logout} />}
     <footer className="admin-dashboard-footer">✦ Secure ticket grants are logged. Student ticket balances update through Supabase Realtime. ✦</footer>
   </main>;
 }
