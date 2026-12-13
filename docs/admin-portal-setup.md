@@ -68,3 +68,15 @@ Camera scanning requires HTTPS (or localhost), browser camera permission, and a 
 6. Run `docs/admin-ticket-workflow.sql` after the base schema. Test flag rewards with the default 5 tickets per flag and with a documented manual override. Confirm the student's ticket balance updates through Supabase Realtime.
 
 No live Supabase test or production build has been run from this GitHub connection yet.
+
+## 8. Game-admin individual and group matches
+
+After the existing schema has been applied, run `docs/game-admin-match-workflow.sql` in Supabase SQL Editor. This creates the role-checked RPCs used by the game volunteer portal:
+
+- `admin_start_individual_game`: atomically checks and deducts entry tickets from one student.
+- `admin_start_group_game`: validates both rosters and ticket balances, then deducts tickets from every player in one database transaction.
+- `admin_award_game_points`: grants 1–100 points to the individual or every member of the selected winning team, and records the match award.
+
+The Game Admin portal saves its current screen, individual player, team rosters, ticket amount, points amount, and winner in this browser's `localStorage`. It resumes after a refresh or device sleep on the same browser/device. The saved state is local to that device; it is not shared between volunteers or browsers.
+
+After deploying the frontend and applying the SQL migration, test with disposable student accounts: individual entry deduction and award, group entry deduction with a player who has insufficient tickets, duplicate-player prevention, team winner award, and refresh recovery during each active screen. Confirm Realtime subscriptions update student balances.
