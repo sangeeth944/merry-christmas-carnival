@@ -157,7 +157,7 @@ export function PortalFrame({ children, student, active = "home" }: {
     <div className="portal-shell">
       <WinterBackdrop />
       <header className="portal-header">
-        <a className="portal-brand" href="/home"><span className="portal-brand-mark">✦</span><span>NORTH POLE <b>CARNIVAL</b></span></a>
+        <a className="portal-brand" href="/home" aria-label="Merry Christmas Carnival"><img src="/santa-carnival-logo.webp" alt="Merry Christmas Carnival Santa logo"/></a>
         <div className="portal-header-right">
           <span className="portal-live"><i /> LIVE CARNIVAL</span>
           <button className="portal-menu-button" onClick={() => setDrawerOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
@@ -331,7 +331,7 @@ export function CarnivalQRDashboard({ student }: { student: Student | null }) {
   }
   return <>
     <section className="carnival-reference-hero">
-      <div className="carnival-reference-brand"><span>🎄</span><div>MERRY CHRISTMAS<strong>CARNIVAL</strong></div><span>🎄</span></div>
+      <div className="carnival-reference-brand"><img src="/santa-carnival-logo.webp" alt="Santa Carnival logo"/></div>
       <div className="carnival-student-welcome">
         <h1>WELCOME, {student?.name || "STUDENT"} <span>🎅</span></h1>
         <p>Current Score: <strong>{student?.points ?? 0} pts</strong></p>
